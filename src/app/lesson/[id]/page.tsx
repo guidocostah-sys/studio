@@ -334,6 +334,24 @@ export default function LessonPage() {
         </div>
       `
     }
+  } else if (id === "E3") {
+    displayLesson = {
+      id: "E3",
+      title: "Resultado",
+      moduleId: "5",
+      content: `
+        <h1>Resultado</h1>
+        <p className="text-xl leading-relaxed">Se você fizer isso por 30 dias, você aprende, melhora e vende.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            O Impacto do Tempo
+          </h2>
+          <p>O resultado no digital é uma curva exponencial. Nos primeiros dias, parece que nada acontece. Nos primeiros 30 dias, você ganha a base e a experiência necessária. A partir daí, o que foi plantado começa a ser colhido em forma de autoridade e vendas recorrentes.</p>
+        </div>
+      `
+    }
   } else {
     displayLesson = {
       id: id as string,

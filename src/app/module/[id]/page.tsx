@@ -86,6 +86,7 @@ export default function ModulePage() {
     ] : [
       { id: "E1", title: "Plano diário", duration: "15 min", order: 1 },
       { id: "E2", title: "Consistência", duration: "20 min", order: 2 },
+      { id: "E3", title: "Resultado", duration: "12 min", order: 3 },
     ]
   )
 
