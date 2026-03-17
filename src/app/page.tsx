@@ -2,22 +2,21 @@
 
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { auth } from "@/lib/firebase"
-import { onAuthStateChanged } from "firebase/auth"
+import { useUser } from "@/firebase"
 
 export default function HomePage() {
   const router = useRouter()
+  const { user, isUserLoading } = useUser()
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    if (!isUserLoading) {
       if (user) {
         router.push("/dashboard")
       } else {
         router.push("/login")
       }
-    })
-    return () => unsubscribe()
-  }, [router])
+    }
+  }, [user, isUserLoading, router])
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-background">

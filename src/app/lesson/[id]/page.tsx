@@ -1,83 +1,75 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { useRouter, useParams } from "next/navigation"
-import { auth, db } from "@/lib/firebase"
-import { onAuthStateChanged } from "firebase/auth"
-import { doc, getDoc } from "firebase/firestore"
+import { useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase"
+import { doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, MessageCircle, Sparkles, BookOpen } from "lucide-react"
+import { ChevronLeft, Sparkles, BookOpen, Loader2 } from "lucide-react"
 import { AIChatDrawer } from "@/components/ai-assistant"
 import { WhatsappButton } from "@/components/whatsapp-button"
 
 interface LessonData {
   id: string
-  titulo: string
-  conteudo: string
-  modulo: string
+  title: string
+  content: string
+  moduleId: string
 }
 
 export default function LessonPage() {
   const { id } = useParams()
-  const [lesson, setLesson] = useState<LessonData | null>(null)
-  const [loading, setLoading] = useState(true)
+  const { user, isUserLoading } = useUser()
+  const firestore = useFirestore()
   const router = useRouter()
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        router.push("/login")
-      } else {
-        await fetchLesson()
-      }
-    })
-    return () => unsubscribe()
-  }, [id, router])
-
-  const fetchLesson = async () => {
-    try {
-      const lessonDoc = await getDoc(doc(db, "aulas", id as string))
-      if (lessonDoc.exists()) {
-        setLesson({ id: lessonDoc.id, ...lessonDoc.data() } as LessonData)
-      } else {
-        // Dummy lesson for demo
-        setLesson({
-          id: id as string,
-          titulo: "O que é Mentalidade Digital?",
-          modulo: "1",
-          conteudo: `
-            <h1>Mentalidade Digital</h1>
-            <p>O mundo mudou de forma irrevogável nos últimos 20 anos. O que antes era opcional, hoje é fundamental: o entendimento de como a tecnologia molda nossas interações, nosso trabalho e nossa economia.</p>
-            
-            <h2>Os Pilares da Mentalidade Digital</h2>
-            <p>Não se trata apenas de usar ferramentas, mas de entender a lógica por trás delas. Os principais pilares são:</p>
-            <ul>
-              <li><strong>Adaptabilidade:</strong> A capacidade de aprender e desaprender rapidamente.</li>
-              <li><strong>Orientação a Dados:</strong> Tomar decisões baseadas em evidências, não apenas intuição.</li>
-              <li><strong>Colaboração Distribuída:</strong> Trabalhar de forma eficiente com pessoas em qualquer lugar do mundo.</li>
-              <li><strong>Escalabilidade:</strong> Criar soluções que possam crescer sem um aumento proporcional de custos.</li>
-            </ul>
-
-            <h2>Por que isso importa agora?</h2>
-            <p>Estamos vivendo a transição da economia física para a digital. Aqueles que não desenvolverem essa mentalidade ficarão presos a modelos de negócios e carreiras obsoletos. O mindset digital permite enxergar oportunidades onde outros veem apenas barreiras tecnológicas.</p>
-            
-            <p>Nesta lição, vamos explorar como você pode começar a reprogramar seu cérebro para essa nova realidade, focando na agilidade e na inovação constante.</p>
-          `
-        })
-      }
-    } catch (error) {
-      console.error("Error fetching lesson:", error)
-    } finally {
-      setLoading(false)
+    if (!isUserLoading && !user) {
+      router.push("/login")
     }
-  }
+  }, [user, isUserLoading, router])
 
-  if (loading || !lesson) {
+  const lessonRef = useMemoFirebase(() => {
+    if (!firestore || !id) return null
+    // Assuming a flat lessons structure or you can adjust path based on your real Firestore layout
+    // For now we look for the lesson doc directly if we have its ID
+    // If your rules require the full path /modules/{mid}/lessons/{lid}, 
+    // we would need the moduleId here too.
+    return doc(firestore, "modules", "Mentalidade", "lessons", id as string)
+  }, [firestore, id])
+
+  const { data: lesson, isLoading: isLessonLoading } = useDoc<LessonData>(lessonRef)
+
+  if (isUserLoading || isLessonLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
-        <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
+        <Loader2 className="w-12 h-12 text-accent animate-spin" />
       </div>
     )
+  }
+
+  // Fallback for demo if not found in Firestore
+  const displayLesson = lesson || {
+    id: id as string,
+    title: "O que é Mentalidade Digital?",
+    moduleId: "Mentalidade",
+    content: `
+      <h1>Mentalidade Digital</h1>
+      <p>O mundo mudou de forma irrevogável nos últimos 20 anos. O que antes era opcional, hoje é fundamental: o entendimento de como a tecnologia molda nossas interações, nosso trabalho e nossa economia.</p>
+      
+      <h2>Os Pilares da Mentalidade Digital</h2>
+      <p>Não se trata apenas de usar ferramentas, mas de entender a lógica por trás delas. Os principais pilares são:</p>
+      <ul>
+        <li><strong>Adaptabilidade:</strong> A capacidade de aprender e desaprender rapidamente.</li>
+        <li><strong>Orientação a Dados:</strong> Tomar decisões baseadas em evidências, não apenas intuição.</li>
+        <li><strong>Colaboração Distribuída:</strong> Trabalhar de forma eficiente com pessoas em qualquer lugar do mundo.</li>
+        <li><strong>Escalabilidade:</strong> Criar soluções que possam crescer sem um aumento proporcional de custos.</li>
+      </ul>
+
+      <h2>Por que isso importa agora?</h2>
+      <p>Estamos vivendo a transição da economia física para a digital. Aqueles que não desenvolverem essa mentalidade ficarão presos a modelos de negócios e carreiras obsoletos. O mindset digital permite enxergar oportunidades onde outros veem apenas barreiras tecnológicas.</p>
+      
+      <p>Nesta lição, vamos explorar como você pode começar a reprogramar seu cérebro para essa nova realidade, focando na agilidade e na inovação constante.</p>
+    `
   }
 
   return (
@@ -86,7 +78,7 @@ export default function LessonPage() {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <Button 
             variant="ghost" 
-            onClick={() => router.push(`/module/${lesson.modulo}`)} 
+            onClick={() => router.push(`/module/${displayLesson.moduleId}`)} 
             className="text-muted-foreground hover:text-white"
           >
             <ChevronLeft className="w-4 h-4 mr-2" />
@@ -96,11 +88,11 @@ export default function LessonPage() {
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-accent" />
             <span className="font-bold text-sm font-headline truncate max-w-[150px] sm:max-w-none">
-              {lesson.titulo}
+              {displayLesson.title}
             </span>
           </div>
           <div className="flex items-center gap-2">
-             <AIChatDrawer lessonContent={lesson.conteudo} />
+             <AIChatDrawer lessonContent={displayLesson.content} />
           </div>
         </div>
       </header>
@@ -111,12 +103,12 @@ export default function LessonPage() {
             AULA EM DESTAQUE
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold font-headline mb-8 leading-tight">
-            {lesson.titulo}
+            {displayLesson.title}
           </h1>
 
           <div 
             className="lesson-content prose prose-invert prose-purple max-w-none text-muted-foreground text-lg"
-            dangerouslySetInnerHTML={{ __html: lesson.conteudo }}
+            dangerouslySetInnerHTML={{ __html: displayLesson.content }}
           />
 
           <div className="mt-16 pt-12 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -129,9 +121,8 @@ export default function LessonPage() {
         </div>
       </main>
 
-      {/* Persistent AI Assistant floating button for mobile */}
       <div className="fixed bottom-6 right-6 sm:hidden z-30">
-        <AIChatDrawer lessonContent={lesson.conteudo} trigger={<Button size="lg" className="rounded-full shadow-2xl h-14 w-14 bg-accent text-accent-foreground"><Sparkles className="w-6 h-6" /></Button>} />
+        <AIChatDrawer lessonContent={displayLesson.content} trigger={<Button size="lg" className="rounded-full shadow-2xl h-14 w-14 bg-accent text-accent-foreground"><Sparkles className="w-6 h-6" /></Button>} />
       </div>
     </div>
   )

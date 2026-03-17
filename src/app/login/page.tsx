@@ -1,9 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { auth } from "@/lib/firebase"
-import { signInWithEmailAndPassword } from "firebase/auth"
+import { useAuth, useUser } from "@/firebase"
+import { initiateEmailSignIn } from "@/firebase/non-blocking-login"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -12,26 +12,33 @@ import { useToast } from "@/hooks/use-toast"
 import { LogIn, Lock, Mail, Sparkles } from "lucide-react"
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
+  const [email, setEmail] = useState("guidocostah@gmail.com")
+  const [password, setPassword] = useState("guido2008")
   const [loading, setLoading] = useState(false)
   const router = useRouter()
   const { toast } = useToast()
+  const auth = useAuth()
+  const { user } = useUser()
 
-  const handleLogin = async (e: React.FormEvent) => {
+  useEffect(() => {
+    if (user) {
+      router.push("/dashboard")
+    }
+  }, [user, router])
+
+  const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     try {
-      await signInWithEmailAndPassword(auth, email, password)
-      router.push("/dashboard")
+      initiateEmailSignIn(auth, email, password)
+      // Note: Redirect is handled by the useEffect watching the 'user' state
     } catch (error: any) {
+      setLoading(false)
       toast({
         variant: "destructive",
         title: "Erro no login",
         description: error.message || "Credenciais inválidas.",
       })
-    } finally {
-      setLoading(false)
     }
   }
 
