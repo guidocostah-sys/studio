@@ -1,4 +1,3 @@
-
 {
   "name": "Mentalidade Digital",
   "short_name": "Mentalidade",
@@ -9,6 +8,7 @@
   "theme_color": "#0D0F14",
   "orientation": "portrait",
   "scope": "/",
+  "id": "/",
   "icons": [
     {
       "src": "/app_icon_192.png",

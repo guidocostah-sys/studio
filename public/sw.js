@@ -1,17 +1,15 @@
-
-/**
- * Service Worker para habilitar a instalação do PWA.
- * Necessário para que o navegador mostre o prompt de instalação.
- */
+// Service Worker básico para permitir a instalação PWA
 self.addEventListener('install', (event) => {
-  console.log('Service Worker: Instalado');
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  console.log('Service Worker: Ativado');
+  event.waitUntil(clients.claim());
 });
 
 self.addEventListener('fetch', (event) => {
-  // Ouvinte de fetch necessário para critérios de instalação do PWA
+  // Responde com a rede por padrão
+  event.respondWith(fetch(event.request).catch(() => {
+    return caches.match(event.request);
+  }));
 });
