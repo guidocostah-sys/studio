@@ -323,7 +323,7 @@ export default function LessonPage() {
       moduleId: "5",
       content: `
         <h1>Consistência</h1>
-        <p className="text-xl leading-relaxed">Você não precisa ser o melhor. Você precisa ser o que não para.</p>
+        <p className="text-xl leading-relaxed">Você não precisa ser the best. Você precisa ser o que não para.</p>
         
         <div className="mt-8 p-6 rounded-2xl bg-accent/10 border border-accent/20">
           <h2 className="text-accent flex items-center gap-2 mb-4">
@@ -349,6 +349,24 @@ export default function LessonPage() {
             O Impacto do Tempo
           </h2>
           <p>O resultado no digital é uma curva exponencial. Nos primeiros dias, parece que nada acontece. Nos primeiros 30 dias, você ganha a base e a experiência necessária. A partir daí, o que foi plantado começa a ser colhido em forma de autoridade e vendas recorrentes.</p>
+        </div>
+      `
+    }
+  } else if (id === "E4") {
+    displayLesson = {
+      id: "E4",
+      title: "Suporte",
+      moduleId: "5",
+      content: `
+        <h1>Suporte</h1>
+        <p className="text-xl leading-relaxed">Se precisar de ajuda, me chama no WhatsApp. Siga @guido.costah para mais conteúdo.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            Comunidade e Ajuda
+          </h2>
+          <p>Não caminhe sozinho. O suporte via WhatsApp está disponível para tirar suas dúvidas técnicas e estratégicas. Além disso, acompanhe as atualizações diárias no Instagram @guido.costah para manter sua mentalidade afiada.</p>
         </div>
       `
     }
