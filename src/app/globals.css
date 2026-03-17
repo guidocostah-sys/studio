@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 247 19% 15%;
+    --background: 247 19% 10%;
     --foreground: 210 20% 98%;
-    --card: 247 19% 18%;
+    --card: 247 19% 13%;
     --card-foreground: 210 20% 98%;
-    --popover: 247 19% 15%;
+    --popover: 247 19% 10%;
     --popover-foreground: 210 20% 98%;
-    --primary: 250 40% 40%;
+    --primary: 145 100% 39%; /* #00C853 */
     --primary-foreground: 210 20% 98%;
-    --secondary: 247 15% 25%;
+    --secondary: 247 15% 20%;
     --secondary-foreground: 210 20% 98%;
-    --muted: 247 15% 25%;
+    --muted: 247 15% 20%;
     --muted-foreground: 215 20% 65%;
-    --accent: 219 79% 70%;
-    --accent-foreground: 247 19% 15%;
+    --accent: 151 100% 45%; /* #00E676 */
+    --accent-foreground: 247 19% 10%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 20% 98%;
-    --border: 247 15% 25%;
-    --input: 247 15% 25%;
-    --ring: 219 79% 70%;
-    --radius: 0.75rem;
+    --border: 247 15% 20%;
+    --input: 247 15% 20%;
+    --ring: 151 100% 45%;
+    --radius: 1rem;
   }
 }
 
@@ -37,10 +37,15 @@
 }
 
 .glass-card {
-  @apply bg-card/50 backdrop-blur-md border border-white/5;
+  @apply bg-card/40 backdrop-blur-xl border border-white/5;
 }
 
-.lesson-content h1 { @apply text-3xl font-bold mb-4 font-headline; }
-.lesson-content h2 { @apply text-2xl font-semibold mb-3 mt-6 font-headline; }
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #00E676, #00C853);
+}
+
+.lesson-content h1 { @apply text-3xl font-bold mb-4 font-headline text-white; }
+.lesson-content h2 { @apply text-2xl font-semibold mb-3 mt-6 font-headline text-accent; }
 .lesson-content p { @apply mb-4 leading-relaxed text-muted-foreground; }
 .lesson-content ul { @apply list-disc pl-6 mb-4 text-muted-foreground; }
+.lesson-content strong { @apply text-foreground font-bold; }

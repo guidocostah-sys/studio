@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
-import { LogIn, Lock, Mail, Sparkles, UserPlus, Loader2 } from "lucide-react"
+import { LogIn, Lock, Mail, Sparkles, UserPlus, Loader2, BookOpen } from "lucide-react"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("guidocostah@gmail.com")
@@ -47,15 +47,9 @@ export default function LoginPage() {
       let message = "Ocorreu um erro ao processar sua solicitação."
       
       if (error.code === 'auth/user-not-found') {
-        message = "Usuário não encontrado. Se você é novo, clique em 'Cadastre-se agora'."
+        message = "Usuário não encontrado."
       } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-        message = "Credenciais incorretas. Verifique seu e-mail e senha."
-      } else if (error.code === 'auth/invalid-email') {
-        message = "O formato do e-mail é inválido."
-      } else if (error.code === 'auth/email-already-in-use') {
-        message = "Este e-mail já está sendo usado. Tente fazer login."
-      } else if (error.code === 'auth/weak-password') {
-        message = "A senha deve ter pelo menos 6 caracteres."
+        message = "E-mail ou senha incorretos."
       }
 
       toast({
@@ -75,77 +69,82 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-screen p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-background to-background">
-      <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <div className="flex flex-col items-center mb-8 text-center">
-          <div className="p-3 mb-4 rounded-2xl bg-primary text-accent-foreground">
-            <Sparkles className="w-8 h-8 text-accent" />
+    <div className="flex items-center justify-center min-h-screen p-4 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-primary/10 via-background to-background relative overflow-hidden">
+      <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]" />
+      <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px]" />
+      
+      <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-8 duration-1000 relative z-10">
+        <div className="flex flex-col items-center mb-10 text-center">
+          <div className="w-20 h-20 bg-brand-gradient rounded-3xl flex items-center justify-center shadow-2xl shadow-primary/30 mb-6 rotate-3">
+            <BookOpen className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white font-headline">Mentalidade Digital</h1>
-          <p className="text-muted-foreground">Do Zero à Primeira Venda</p>
+          <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white font-headline leading-tight">
+            Mentalidade Digital
+          </h1>
+          <p className="text-muted-foreground mt-2 font-medium">Do Zero à Primeira Venda</p>
         </div>
 
-        <Card className="border-white/10 glass-card">
+        <Card className="border-white/10 glass-card shadow-2xl shadow-black/40">
           <CardHeader>
-            <CardTitle className="text-xl font-headline">
-              {isSignUp ? "Criar Nova Conta" : "Acessar Plataforma"}
+            <CardTitle className="text-2xl font-black font-headline">
+              {isSignUp ? "Crie sua conta" : "Bem-vindo de volta"}
             </CardTitle>
-            <CardDescription>
-              {isSignUp ? "Preencha os campos para se registrar" : "Insira seus dados para entrar na sua área de membros"}
+            <CardDescription className="text-base">
+              Acesse as aulas exclusivas do treinamento.
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleAuth}>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
               <div className="space-y-2">
-                <Label htmlFor="email">E-mail</Label>
+                <Label htmlFor="email" className="text-sm font-bold uppercase tracking-wider text-muted-foreground">E-mail</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                  <Mail className="absolute left-3 top-3.5 h-4 w-4 text-accent" />
                   <Input
                     id="email"
                     type="email"
-                    placeholder="exemplo@email.com"
+                    placeholder="Seu melhor e-mail"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="pl-10 bg-background/50 border-white/10"
+                    className="pl-10 h-12 bg-background/40 border-white/10 rounded-xl focus:ring-accent"
                     required
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="password">Senha</Label>
+                <Label htmlFor="password" className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Senha</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                  <Lock className="absolute left-3 top-3.5 h-4 w-4 text-accent" />
                   <Input
                     id="password"
                     type="password"
-                    placeholder="••••••••"
+                    placeholder="Sua senha secreta"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="pl-10 bg-background/50 border-white/10"
+                    className="pl-10 h-12 bg-background/40 border-white/10 rounded-xl focus:ring-accent"
                     required
                   />
                 </div>
               </div>
             </CardContent>
-            <CardFooter className="flex flex-col gap-4">
-              <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" disabled={loading}>
+            <CardFooter className="flex flex-col gap-4 pt-4 pb-8">
+              <Button type="submit" className="w-full h-14 bg-brand-gradient hover:opacity-90 text-white font-black text-lg rounded-xl shadow-xl shadow-primary/20 transition-all hover:scale-[1.02]" disabled={loading}>
                 {loading ? (
-                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  <Loader2 className="w-5 h-5 animate-spin mr-2" />
                 ) : isSignUp ? (
-                  <UserPlus className="w-4 h-4 mr-2" />
+                  <UserPlus className="w-5 h-5 mr-2" />
                 ) : (
-                  <LogIn className="w-4 h-4 mr-2" />
+                  <LogIn className="w-5 h-5 mr-2" />
                 )}
-                {isSignUp ? "Registrar Agora" : "Entrar na Aula"}
+                {isSignUp ? "Cadastrar Agora" : "Entrar no Treinamento"}
               </Button>
               
               <Button 
                 type="button" 
                 variant="ghost" 
-                className="w-full text-muted-foreground hover:text-white"
+                className="text-muted-foreground hover:text-white"
                 onClick={() => setIsSignUp(!isSignUp)}
               >
-                {isSignUp ? "Já tem uma conta? Faça login" : "Não tem conta? Cadastre-se agora"}
+                {isSignUp ? "Já tem acesso? Faça login" : "Ainda não tem conta? Cadastre-se"}
               </Button>
             </CardFooter>
           </form>
