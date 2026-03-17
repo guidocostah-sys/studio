@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
-import { LogOut, BookOpen, ChevronRight, User as UserIcon, Loader2, Sparkles, CheckCircle2, Lock, PlayCircle } from "lucide-react"
+import { LogOut, BookOpen, ChevronRight, User as UserIcon, Loader2, Sparkles, CheckCircle, Lock, CirclePlay } from "lucide-react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { useEffect } from "react"
@@ -63,7 +63,6 @@ export default function Dashboard() {
     { id: "5", name: "Execução", description: "Hora de colocar a mão na massa e fazer acontecer.", order: 5 },
   ]
 
-  // Mock progress data for demonstration (updated to reflect 5 modules)
   const progressPercentage = 20;
 
   return (
@@ -89,7 +88,6 @@ export default function Dashboard() {
       </header>
 
       <section className="container mx-auto px-4 py-12">
-        {/* TELA DE BOAS-VINDAS (IMPACTO) */}
         <div className="mb-12 py-16 px-6 rounded-[2.5rem] bg-gradient-to-br from-primary/30 via-accent/5 to-background border border-white/5 animate-in fade-in zoom-in-95 duration-1000 text-center flex flex-col items-center shadow-2xl shadow-primary/10">
           <div className="p-4 mb-8 rounded-3xl bg-accent/20 text-accent w-fit animate-bounce">
             <Sparkles className="w-12 h-12" />
@@ -110,7 +108,6 @@ export default function Dashboard() {
           </Button>
         </div>
 
-        {/* 📊 PROGRESSO DO ALUNO */}
         <Card className="mb-16 border-white/5 glass-card overflow-hidden">
           <CardContent className="p-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
@@ -130,7 +127,7 @@ export default function Dashboard() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">
               <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/5">
                 <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-500">
-                  <CheckCircle2 className="w-6 h-6" />
+                  <CheckCircle className="w-6 h-6" />
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-bold uppercase">Módulo 1</p>
@@ -139,7 +136,7 @@ export default function Dashboard() {
               </div>
               <div className="flex items-center gap-3 p-4 rounded-2xl bg-accent/10 border border-accent/20">
                 <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent animate-pulse">
-                  <PlayCircle className="w-6 h-6" />
+                  <CirclePlay className="w-6 h-6" />
                 </div>
                 <div>
                   <p className="text-xs text-accent font-bold uppercase">Módulo 2</p>
@@ -185,7 +182,10 @@ export default function Dashboard() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
             {displayModules.map((module, index) => {
-              const placeholder = PlaceHolderImages[index % PlaceHolderImages.length];
+              const placeholder = (PlaceHolderImages && PlaceHolderImages.length > 0) 
+                ? PlaceHolderImages[index % PlaceHolderImages.length]
+                : { imageUrl: "https://picsum.photos/seed/default/800/600", imageHint: "placeholder" };
+                
               const isCompleted = index === 0;
               const isCurrent = index === 1;
               const isLocked = index > 1;
@@ -212,7 +212,7 @@ export default function Dashboard() {
                       </span>
                       {isCompleted && (
                         <Badge className="bg-green-500/80 text-white border-none backdrop-blur-md">
-                          <CheckCircle2 className="w-3 h-3 mr-1" /> Concluído
+                          <CheckCircle className="w-3 h-3 mr-1" /> Concluído
                         </Badge>
                       )}
                       {isCurrent && (

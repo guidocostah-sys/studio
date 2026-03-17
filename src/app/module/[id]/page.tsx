@@ -5,7 +5,7 @@ import { useUser, useDoc, useCollection, useMemoFirebase, useFirestore } from "@
 import { collection, query, orderBy, doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { ChevronLeft, PlayCircle, Clock, ArrowRight, Loader2 } from "lucide-react"
+import { ChevronLeft, CirclePlay, Clock, ArrowRight, Loader2 } from "lucide-react"
 import { useEffect } from "react"
 
 interface Lesson {
@@ -63,7 +63,6 @@ export default function ModulePage() {
     "Módulo Especial"
   )
   
-  // Custom lessons fallback based on the module ID
   const displayLessons = lessons && lessons.length > 0 ? lessons : (
     id === "1" ? [
       { id: "L1", title: "O começo de tudo", duration: "10 min", order: 1 },
@@ -133,7 +132,7 @@ export default function ModulePage() {
                     <h3 className="font-semibold text-lg group-hover:text-accent transition-colors">{lesson.title}</h3>
                     <div className="flex items-center gap-4 mt-1">
                       <div className="flex items-center text-xs text-muted-foreground">
-                        <PlayCircle className="w-3 h-3 mr-1" />
+                        <CirclePlay className="w-3 h-3 mr-1" />
                         Vídeo Aula
                       </div>
                       <div className="flex items-center text-xs text-muted-foreground">
