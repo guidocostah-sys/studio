@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useRouter } from "next/navigation"
@@ -33,9 +34,10 @@ export default function Dashboard() {
   }, [user, isUserLoading, router])
 
   const modulesQuery = useMemoFirebase(() => {
-    if (!firestore) return null
+    // Só cria a query se o usuário estiver logado e o firestore disponível
+    if (!firestore || !user) return null
     return query(collection(firestore, "modules"), orderBy("order"))
-  }, [firestore])
+  }, [firestore, user])
 
   const { data: modules, isLoading: isModulesLoading } = useCollection<Module>(modulesQuery)
 
@@ -44,7 +46,8 @@ export default function Dashboard() {
     router.push("/login")
   }
 
-  if (isUserLoading || isModulesLoading) {
+  // Mostra loader enquanto verifica o usuário ou carrega módulos (se houver usuário)
+  if (isUserLoading || (user && isModulesLoading)) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
         <Loader2 className="w-12 h-12 text-accent animate-spin" />
@@ -52,9 +55,12 @@ export default function Dashboard() {
     )
   }
 
+  // Se não houver usuário, o useEffect redirecionará, então retornamos null
+  if (!user) return null
+
   const userName = user?.email?.split("@")[0] || "Estudante"
 
-  // Fallback data reflecting requested modules including the new 'Execução' module
+  // Fallback data reflecting requested modules
   const displayModules = modules && modules.length > 0 ? modules : [
     { id: "1", name: "Mentalidade Digital", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
     { id: "2", name: "Vídeos Virais", description: "A arte de criar conteúdos que se espalham sozinhos.", order: 2 },

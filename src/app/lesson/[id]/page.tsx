@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect } from "react"
@@ -41,19 +42,21 @@ export default function LessonPage() {
   const currentModuleId = getModuleId(id as string);
 
   const lessonRef = useMemoFirebase(() => {
-    if (!firestore || !id) return null
+    if (!firestore || !id || !user) return null
     return doc(firestore, "modules", currentModuleId, "lessons", id as string)
-  }, [firestore, id, currentModuleId])
+  }, [firestore, id, user, currentModuleId])
 
   const { data: lesson, isLoading: isLessonLoading } = useDoc<LessonData>(lessonRef)
 
-  if (isUserLoading || isLessonLoading) {
+  if (isUserLoading || (user && isLessonLoading)) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
         <Loader2 className="w-12 h-12 text-accent animate-spin" />
       </div>
     )
   }
+
+  if (!user) return null
 
   // Enhanced fallback logic for demonstration
   let displayLesson: LessonData;

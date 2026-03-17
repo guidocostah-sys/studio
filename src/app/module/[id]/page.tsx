@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useRouter, useParams } from "next/navigation"
@@ -33,26 +34,28 @@ export default function ModulePage() {
   }, [user, isUserLoading, router])
 
   const moduleRef = useMemoFirebase(() => {
-    if (!firestore || !id) return null
+    if (!firestore || !id || !user) return null
     return doc(firestore, "modules", id as string)
-  }, [firestore, id])
+  }, [firestore, id, user])
 
   const { data: moduleData, isLoading: isModuleLoading } = useDoc<Module>(moduleRef)
 
   const lessonsQuery = useMemoFirebase(() => {
-    if (!firestore || !id) return null
+    if (!firestore || !id || !user) return null
     return query(collection(firestore, "modules", id as string, "lessons"), orderBy("order"))
-  }, [firestore, id])
+  }, [firestore, id, user])
 
   const { data: lessons, isLoading: isLessonsLoading } = useCollection<Lesson>(lessonsQuery)
 
-  if (isUserLoading || isModuleLoading || isLessonsLoading) {
+  if (isUserLoading || (user && (isModuleLoading || isLessonsLoading))) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
         <Loader2 className="w-12 h-12 text-accent animate-spin" />
       </div>
     )
   }
+
+  if (!user) return null
 
   const moduleName = moduleData?.name || (
     id === "1" ? "Mentalidade Digital" : 
