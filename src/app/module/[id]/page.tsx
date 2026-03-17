@@ -76,7 +76,7 @@ export default function ModulePage() {
       { id: "V2", title: "Estrutura do vídeo", duration: "15 min", order: 2 },
       { id: "V3", title: "Frequência", duration: "10 min", order: 3 },
     ] : id === "3" ? [
-      { id: "M1", title: "Estratégias de Monetização", duration: "25 min", order: 1 },
+      { id: "M1", title: "Como funciona", duration: "10 min", order: 1 },
       { id: "M2", title: "Fechando suas Primeiras Vendas", duration: "30 min", order: 2 },
     ] : id === "4" ? [
       { id: "D1", title: "Configurando seu Direct para Vendas", duration: "15 min", order: 1 },

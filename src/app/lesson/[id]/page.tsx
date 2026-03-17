@@ -182,6 +182,24 @@ export default function LessonPage() {
         </div>
       `
     }
+  } else if (id === "M1") {
+    displayLesson = {
+      id: "M1",
+      title: "Como funciona",
+      moduleId: "3",
+      content: `
+        <h1>Como funciona</h1>
+        <p className="text-xl leading-relaxed">Você cria conteúdo, atrai pessoas e converte em vendas.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            O Ciclo de Vendas
+          </h2>
+          <p>O processo é simples: Atrair -> Engajar -> Converter. Cada peça de conteúdo que você cria deve servir a um desses propósitos para garantir que sua audiência se transforme em clientes.</p>
+        </div>
+      `
+    }
   } else {
     displayLesson = {
       id: id as string,
