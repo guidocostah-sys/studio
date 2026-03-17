@@ -7,7 +7,9 @@ import { signOut } from "firebase/auth"
 import { collection, query, orderBy } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { LogOut, BookOpen, ChevronRight, User as UserIcon, Loader2, Sparkles } from "lucide-react"
+import { Progress } from "@/components/ui/progress"
+import { Badge } from "@/components/ui/badge"
+import { LogOut, BookOpen, ChevronRight, User as UserIcon, Loader2, Sparkles, CheckCircle2, Lock, PlayCircle } from "lucide-react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { useEffect } from "react"
@@ -57,7 +59,11 @@ export default function Dashboard() {
   const displayModules = modules && modules.length > 0 ? modules : [
     { id: "1", name: "Mentalidade", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
     { id: "2", name: "Vídeos virais", description: "A arte de criar conteúdos que se espalham sozinhos.", order: 2 },
+    { id: "3", name: "Escalando Vendas", description: "Estratégias avançadas para multiplicar seus resultados.", order: 3 },
   ]
+
+  // Mock progress data for demonstration
+  const progressPercentage = 33;
 
   return (
     <div className="min-h-screen bg-background pb-12">
@@ -83,7 +89,7 @@ export default function Dashboard() {
 
       <section className="container mx-auto px-4 py-12">
         {/* TELA DE BOAS-VINDAS (IMPACTO) */}
-        <div className="mb-20 py-16 px-6 rounded-[2.5rem] bg-gradient-to-br from-primary/30 via-accent/5 to-background border border-white/5 animate-in fade-in zoom-in-95 duration-1000 text-center flex flex-col items-center shadow-2xl shadow-primary/10">
+        <div className="mb-12 py-16 px-6 rounded-[2.5rem] bg-gradient-to-br from-primary/30 via-accent/5 to-background border border-white/5 animate-in fade-in zoom-in-95 duration-1000 text-center flex flex-col items-center shadow-2xl shadow-primary/10">
           <div className="p-4 mb-8 rounded-3xl bg-accent/20 text-accent w-fit animate-bounce">
             <Sparkles className="w-12 h-12" />
           </div>
@@ -103,6 +109,55 @@ export default function Dashboard() {
           </Button>
         </div>
 
+        {/* 📊 PROGRESSO DO ALUNO */}
+        <Card className="mb-16 border-white/5 glass-card overflow-hidden">
+          <CardContent className="p-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6">
+              <div>
+                <h2 className="text-2xl font-bold font-headline mb-1 flex items-center gap-2">
+                  <Sparkles className="w-6 h-6 text-accent" />
+                  Seu Progresso
+                </h2>
+                <p className="text-muted-foreground italic">"O sucesso é a soma de pequenos esforços repetidos dia após dia."</p>
+              </div>
+              <div className="text-right">
+                <span className="text-4xl font-black text-accent">{progressPercentage}%</span>
+                <span className="text-muted-foreground ml-2 uppercase tracking-widest text-sm font-bold">Concluído</span>
+              </div>
+            </div>
+            <Progress value={progressPercentage} className="h-4 bg-secondary/50" />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+              <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/5">
+                <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-500">
+                  <CheckCircle2 className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground font-bold uppercase">Módulo 1</p>
+                  <p className="font-bold">Concluído</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 p-4 rounded-2xl bg-accent/10 border border-accent/20">
+                <div className="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent animate-pulse">
+                  <PlayCircle className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs text-accent font-bold uppercase">Módulo 2</p>
+                  <p className="font-bold">Em andamento</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/5 opacity-50">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-muted-foreground">
+                  <Lock className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground font-bold uppercase">Módulo 3</p>
+                  <p className="font-bold">Bloqueado</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
         <div id="modules-section" className="scroll-mt-24">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-2 h-8 bg-accent rounded-full" />
@@ -112,12 +167,16 @@ export default function Dashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {displayModules.map((module, index) => {
               const placeholder = PlaceHolderImages[index % PlaceHolderImages.length];
+              const isCompleted = index === 0;
+              const isCurrent = index === 1;
+              const isLocked = index > 1;
+
               return (
                 <Card 
                   key={module.id} 
-                  className="group border-white/5 glass-card overflow-hidden cursor-pointer hover:border-accent/30 transition-all duration-500 hover:shadow-2xl hover:shadow-accent/10 animate-in fade-in slide-in-from-bottom-4"
+                  className={`group border-white/5 glass-card overflow-hidden cursor-pointer transition-all duration-500 hover:shadow-2xl animate-in fade-in slide-in-from-bottom-4 ${isLocked ? 'opacity-70 grayscale pointer-events-none' : 'hover:border-accent/30 hover:shadow-accent/10'}`}
                   style={{ animationDelay: `${index * 150}ms` }}
-                  onClick={() => router.push(`/module/${module.id}`)}
+                  onClick={() => !isLocked && router.push(`/module/${module.id}`)}
                 >
                   <div className="relative h-56 w-full overflow-hidden">
                     <Image 
@@ -128,22 +187,41 @@ export default function Dashboard() {
                       data-ai-hint={placeholder.imageHint}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80" />
-                    <div className="absolute top-4 left-4">
+                    <div className="absolute top-4 left-4 flex gap-2">
                       <span className="px-4 py-1.5 rounded-full bg-accent/20 border border-accent/30 text-accent text-xs font-black uppercase tracking-widest backdrop-blur-md">
                         Módulo {module.order}
                       </span>
+                      {isCompleted && (
+                        <Badge className="bg-green-500/80 text-white border-none backdrop-blur-md">
+                          <CheckCircle2 className="w-3 h-3 mr-1" /> Concluído
+                        </Badge>
+                      )}
+                      {isCurrent && (
+                        <Badge className="bg-accent/80 text-accent-foreground border-none backdrop-blur-md">
+                          Em aula
+                        </Badge>
+                      )}
+                      {isLocked && (
+                        <Badge variant="secondary" className="bg-white/10 text-white border-none backdrop-blur-md">
+                          <Lock className="w-3 h-3 mr-1" /> Bloqueado
+                        </Badge>
+                      )}
                     </div>
                   </div>
                   <CardHeader className="relative -mt-8 bg-background/50 backdrop-blur-md mx-4 rounded-2xl border border-white/5 mb-2">
-                    <CardTitle className="text-2xl font-headline group-hover:text-accent transition-colors">{module.name}</CardTitle>
+                    <CardTitle className={`text-2xl font-headline transition-colors ${!isLocked && 'group-hover:text-accent'}`}>{module.name}</CardTitle>
                     <CardDescription className="line-clamp-2 text-base">{module.description || "Inicie seus estudos neste módulo."}</CardDescription>
                   </CardHeader>
                   <CardContent>
                     <div className="flex items-center justify-between pt-4">
-                      <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.2em]">Explorar Aulas</span>
-                      <div className="p-3 rounded-xl bg-accent/10 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-500 transform group-hover:rotate-12">
-                        <ChevronRight className="w-5 h-5" />
-                      </div>
+                      <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.2em]">
+                        {isLocked ? "Complete o anterior" : "Explorar Aulas"}
+                      </span>
+                      {!isLocked && (
+                        <div className="p-3 rounded-xl bg-accent/10 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-500 transform group-hover:rotate-12">
+                          <ChevronRight className="w-5 h-5" />
+                        </div>
+                      )}
                     </div>
                   </CardContent>
                 </Card>
