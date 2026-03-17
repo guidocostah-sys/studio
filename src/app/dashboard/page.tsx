@@ -57,7 +57,7 @@ export default function Dashboard() {
 
   // Fallback data reflecting requested modules
   const displayModules = modules && modules.length > 0 ? modules : [
-    { id: "1", name: "Mentalidade", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
+    { id: "1", name: "Mentalidade Digital", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
     { id: "2", name: "Vídeos virais", description: "A arte de criar conteúdos que se espalham sozinhos.", order: 2 },
     { id: "3", name: "Escalando Vendas", description: "Estratégias avançadas para multiplicar seus resultados.", order: 3 },
   ]
