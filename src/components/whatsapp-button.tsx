@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { MessageCircle } from "lucide-react"
 
 export function WhatsappButton() {
-  const WHATSAPP_NUMBER = "5511999999999" // Example number
+  const WHATSAPP_NUMBER = "5586995111923" // Updated with user's number and Brazil country code (55)
   const TEXT = "Olá! Gostaria de tirar uma dúvida sobre a aula do curso Mindset Course."
   
   const handleWhatsapp = () => {
