@@ -1,19 +1,26 @@
+
 {
   "name": "Mentalidade Digital",
   "short_name": "Mentalidade",
+  "description": "Treinamento focado em mentalidade digital e primeira venda.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0F14",
+  "theme_color": "#0D0F14",
+  "orientation": "portrait",
+  "scope": "/",
   "icons": [
     {
       "src": "/app_icon_192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "/app_icon_512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
-  ],
-  "theme_color": "#0D0F14",
-  "background_color": "#0D0F14",
-  "display": "standalone"
+  ]
 }
