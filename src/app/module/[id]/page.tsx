@@ -81,7 +81,7 @@ export default function ModulePage() {
       { id: "M3", title: "Primeira venda", duration: "12 min", order: 3 },
     ] : id === "4" ? [
       { id: "D1", title: "Como iniciar conversa", duration: "15 min", order: 1 },
-      { id: "D2", title: "Script de Abordagem Irresistível", duration: "20 min", order: 2 },
+      { id: "D2", title: "Não venda direto", duration: "18 min", order: 2 },
       { id: "D3", title: "Quebra de Objeções no Chat", duration: "25 min", order: 3 },
     ] : [
       { id: "E1", title: "Plano de Ação Semanal", duration: "15 min", order: 1 },

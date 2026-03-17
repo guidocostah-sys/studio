@@ -258,6 +258,24 @@ export default function LessonPage() {
         </div>
       `
     }
+  } else if (id === "D2") {
+    displayLesson = {
+      id: "D2",
+      title: "Não venda direto",
+      moduleId: "4",
+      content: `
+        <h1>Não venda direto</h1>
+        <p className="text-xl leading-relaxed">Primeiro converse, depois entenda a pessoa e só então ofereça.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/10 border border-accent/20">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            A Regra de Ouro das Vendas
+          </h2>
+          <p>Vender é sobre resolver problemas. Se você oferece algo antes de entender se a pessoa realmente precisa, você é um vendedor chato. Se você entende o problema e oferece a solução, você é um consultor que ajuda.</p>
+        </div>
+      `
+    }
   } else {
     displayLesson = {
       id: id as string,
