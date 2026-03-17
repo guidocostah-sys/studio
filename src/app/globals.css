@@ -41,7 +41,7 @@
 }
 
 .bg-brand-gradient {
-  background: linear-gradient(135deg, #00E676, #00C853);
+  background: linear-gradient(90deg, #00E676, #00C853);
   color: #0D0F14;
   font-weight: 700;
 }
