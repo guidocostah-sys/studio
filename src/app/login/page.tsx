@@ -77,21 +77,21 @@ export default function LoginPage() {
   return (
     <div className="flex items-center justify-center min-h-screen p-4 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/20 via-background to-background">
       <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-4 duration-700">
-        <div className="flex flex-col items-center mb-8">
+        <div className="flex flex-col items-center mb-8 text-center">
           <div className="p-3 mb-4 rounded-2xl bg-primary text-accent-foreground">
             <Sparkles className="w-8 h-8 text-accent" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-white font-headline">Mindset Course</h1>
-          <p className="text-muted-foreground">Transforme sua mentalidade digital</p>
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-white font-headline">Mentalidade Digital</h1>
+          <p className="text-muted-foreground">Do Zero à Primeira Venda</p>
         </div>
 
         <Card className="border-white/10 glass-card">
           <CardHeader>
             <CardTitle className="text-xl font-headline">
-              {isSignUp ? "Criar Nova Conta" : "Acessar Conta"}
+              {isSignUp ? "Criar Nova Conta" : "Acessar Plataforma"}
             </CardTitle>
             <CardDescription>
-              {isSignUp ? "Preencha os campos para se registrar" : "Insira seus dados para entrar na plataforma"}
+              {isSignUp ? "Preencha os campos para se registrar" : "Insira seus dados para entrar na sua área de membros"}
             </CardDescription>
           </CardHeader>
           <form onSubmit={handleAuth}>
@@ -136,7 +136,7 @@ export default function LoginPage() {
                 ) : (
                   <LogIn className="w-4 h-4 mr-2" />
                 )}
-                {isSignUp ? "Registrar Agora" : "Entrar na Plataforma"}
+                {isSignUp ? "Registrar Agora" : "Entrar na Aula"}
               </Button>
               
               <Button 

@@ -4,8 +4,8 @@ import { Toaster } from "@/components/ui/toaster"
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 export const metadata: Metadata = {
-  title: 'Mindset Course - Mentalidade Digital',
-  description: 'Unlock your potential with our expert-led mindset training.',
+  title: 'Mentalidade Digital: Do Zero à Primeira Venda',
+  description: 'Desbloqueie seu potencial e conquiste sua primeira venda com nosso treinamento focado em mentalidade digital.',
 };
 
 export default function RootLayout({

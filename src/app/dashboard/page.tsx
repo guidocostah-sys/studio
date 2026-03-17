@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useRouter } from "next/navigation"
@@ -34,7 +33,6 @@ export default function Dashboard() {
   }, [user, isUserLoading, router])
 
   const modulesQuery = useMemoFirebase(() => {
-    // Só cria a query se o usuário estiver logado e o firestore disponível
     if (!firestore || !user) return null
     return query(collection(firestore, "modules"), orderBy("order"))
   }, [firestore, user])
@@ -46,7 +44,6 @@ export default function Dashboard() {
     router.push("/login")
   }
 
-  // Mostra loader enquanto verifica o usuário ou carrega módulos (se houver usuário)
   if (isUserLoading || (user && isModulesLoading)) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
@@ -55,12 +52,10 @@ export default function Dashboard() {
     )
   }
 
-  // Se não houver usuário, o useEffect redirecionará, então retornamos null
   if (!user) return null
 
   const userName = user?.email?.split("@")[0] || "Estudante"
 
-  // Fallback data reflecting requested modules
   const displayModules = modules && modules.length > 0 ? modules : [
     { id: "1", name: "Mentalidade Digital", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
     { id: "2", name: "Vídeos Virais", description: "A arte de criar conteúdos que se espalham sozinhos.", order: 2 },
@@ -79,7 +74,7 @@ export default function Dashboard() {
             <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
               <BookOpen className="w-5 h-5 text-accent" />
             </div>
-            <span className="font-bold text-lg font-headline">Mindset Course</span>
+            <span className="font-bold text-lg font-headline">Mentalidade Digital</span>
           </div>
           <div className="flex items-center gap-4">
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/50 border border-white/5">
