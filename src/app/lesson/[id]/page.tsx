@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect } from "react"
@@ -30,7 +31,7 @@ export default function LessonPage() {
 
   const lessonRef = useMemoFirebase(() => {
     if (!firestore || !id) return null
-    // Assuming '1' is the moduleId for Mentalidade based on dashboard data
+    // Assuming '1' is the moduleId for Mentalidade Digital based on dashboard data
     return doc(firestore, "modules", "1", "lessons", id as string)
   }, [firestore, id])
 
@@ -56,14 +57,15 @@ export default function LessonPage() {
       moduleId: "1",
       content: `
         <h1>O começo de tudo</h1>
-        <p>A maioria das pessoas não falha por falta de talento, mas por desistir cedo demais. A jornada da mentalidade digital começa com a compreensão de que o fracasso é apenas um feedback essencial para o crescimento.</p>
+        <p className="text-xl leading-relaxed">A maioria das pessoas não falha por falta de oportunidade, mas por falta de consistência. Ganhar dinheiro na internet não é difícil. Difícil é fazer o que precisa ser feito todos os dias.</p>
         
-        <h2>A Mentalidade do Aprendiz</h2>
-        <p>No ambiente digital, tudo se move na velocidade da luz. Para acompanhar, você precisa abandonar o medo de estar errado e abraçar a curiosidade. O "começo de tudo" não é uma ferramenta técnica, é a sua disposição interna de se reinventar todos os dias.</p>
-        
-        <blockquote>"Sua mentalidade dita seu limite. No digital, o único limite é aquele que você impõe à sua própria capacidade de aprender."</blockquote>
-
-        <p>Nesta lição, focaremos em como limpar os ruídos mentais do passado para que você possa enxergar as oportunidades claras que o ecossistema moderno oferece.</p>
+        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            Ponto Chave
+          </h2>
+          <p>O segredo do sucesso no digital não é a técnica secreta, mas a sua capacidade de manter o foco e a execução constante mesmo quando os resultados imediatos não aparecem.</p>
+        </div>
       `
     }
   } else {
@@ -114,7 +116,7 @@ export default function LessonPage() {
       <main className="container mx-auto px-4 py-12 max-w-4xl">
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-700">
           <div className="p-1 px-3 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-bold uppercase tracking-wider w-fit mb-6">
-            AULA EM DESTAQUE
+            AULA 1
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold font-headline mb-8 leading-tight">
             {displayLesson.title}
