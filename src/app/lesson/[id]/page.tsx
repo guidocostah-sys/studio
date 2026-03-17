@@ -6,7 +6,7 @@ import { useRouter, useParams } from "next/navigation"
 import { useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase"
 import { doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, Sparkles, BookOpen, Loader2, Repeat, Layout } from "lucide-react"
+import { ChevronLeft, Sparkles, BookOpen, Loader2, Repeat, Layout, CheckCircle } from "lucide-react"
 import { AIChatDrawer } from "@/components/ai-assistant"
 import { WhatsappButton } from "@/components/whatsapp-button"
 
@@ -313,6 +313,24 @@ export default function LessonPage() {
             <li><strong>Responder comentários:</strong> Gere engajamento e mostre que você é uma pessoa real e acessível.</li>
             <li><strong>Chamar pessoas no direct:</strong> Proatividade é a chave. Não espere a venda bater na sua porta.</li>
           </ul>
+        </div>
+      `
+    }
+  } else if (id === "E2") {
+    displayLesson = {
+      id: "E2",
+      title: "Consistência",
+      moduleId: "5",
+      content: `
+        <h1>Consistência</h1>
+        <p className="text-xl leading-relaxed">Você não precisa ser o melhor. Você precisa ser o que não para.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/10 border border-accent/20">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <CheckCircle className="w-5 h-5" />
+            O Diferencial Real
+          </h2>
+          <p>No mercado digital, a genialidade é superestimada, enquanto a persistência é subestimada. Quem vence não é quem faz o melhor vídeo uma única vez, mas quem continua postando e melhorando 1% a cada dia, sem desistir diante dos primeiros obstáculos.</p>
         </div>
       `
     }
