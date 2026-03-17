@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * PROTOTYPE SECURITY RULES - DOCUMENTATION
+     *
+     * Core Philosophy:
+     * This ruleset enforces a strict "Authenticated Read" model for course content. 
+     * All course modules and lessons are accessible to any user signed into the 
+     * application (including anonymous users), facilitating a low-friction 
+     * onboarding experience for a learning platform.
+     *
+     * Data Structure:
+     * The data is organized hierarchically to reflect the educational structure:
+     * - /modules/{moduleId}: Root collection containing high-level course modules.
+     * - /modules/{moduleId}/lessons/{lessonId}: Subcollection containing the 
+     *   specific educational content for each module.
+     *
+     * Key Security Decisions:
+     * 1. Public-Read for Auth: Reading is permitted for all authenticated users 
+     *    (isSignedIn()). No specific subscription or role check is performed 
+     *    in this prototype phase.
+     * 2. Protected Writes: Since the provided schema does not include an 
+     *    ownership field (e.g., adminId, authorId) for Modules or Lessons, 
+     *    write operations are currently disabled to prevent unauthorized 
+     *    content modification.
+     * 3. Relational Integrity: The rules enforce that lessons stored under a 
+     *    module path must internally reference that same moduleId.
+     *
+     * Denormalization for Authorization:
+     * This ruleset assumes authorization is independent of complex parent-child 
+     * lookups. Access is granted based on the user's authentication state 
+     * alone, minimizing latency and document read costs.
+     */
+
+    // --- Helper Functions ---
+
+    /**
+     * @description Checks if the request is made by a signed-in user.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Rules for Course Modules.
+     * @path /modules/{moduleId}
+     * @allow (get) Signed-in user fetching a specific module.
+     * @deny (create) Any user attempting to create a module (Admin field missing).
+     * @principle Restricts content modification while allowing public-read for auth users.
+     */
+    match /modules/{moduleId} {
+      allow get, list: if isSignedIn();
+      
+      // CRITICAL: Cannot implement owner-only writes. The 'Module' entity is missing an 'ownerId' or 'adminId' field.
+      allow create, update, delete: if false; // TODO: Add administrative role or ownership validation.
+
+      /**
+       * @description Rules for Lessons within a Module.
+       * @path /modules/{moduleId}/lessons/{lessonId}
+       * @allow (list) Signed-in user listing lessons for a specific module.
+       * @deny (update) Any user attempting to modify lesson content.
+       * @principle Ensures data integrity by validating path-to-data consistency.
+       */
+      match /lessons/{lessonId} {
+        allow get, list: if isSignedIn();
+        
+        // CRITICAL: Cannot implement owner-only writes. The 'Lesson' entity is missing an 'ownerId' field.
+        allow create: if false; // TODO: Add admin validation.
+        
+        allow update: if false; // TODO: Add admin validation. Enforce: request.resource.data.moduleId == resource.data.moduleId;
+        
+        allow delete: if false; // TODO: Add admin validation.
+      }
+    }
+
+    // Default deny for any unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

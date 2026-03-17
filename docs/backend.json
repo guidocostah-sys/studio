@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "Module": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Module",
+      "type": "object",
+      "description": "Represents a course module containing a collection of lessons.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Module entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name or title of the module."
+        },
+        "order": {
+          "type": "number",
+          "description": "The display order of the module within the course, used for sequential presentation."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "order"
+      ]
+    },
+    "Lesson": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Lesson",
+      "type": "object",
+      "description": "Represents an individual lesson belonging to a specific course module.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Lesson entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the lesson."
+        },
+        "content": {
+          "type": "string",
+          "description": "The detailed content of the lesson, which can include text, rich media references, etc."
+        },
+        "order": {
+          "type": "number",
+          "description": "The display order of the lesson within its module, used for sequential presentation."
+        },
+        "moduleId": {
+          "type": "string",
+          "description": "Reference to the Module this lesson belongs to. (Relationship: Module 1:N Lesson)"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "order",
+        "moduleId"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/modules/{moduleId}",
+        "definition": {
+          "entityName": "Module",
+          "schema": {
+            "$ref": "#/backend/entities/Module"
+          },
+          "description": "The root collection for all course modules. Each document represents a single module, identified by `moduleId`. Accessible for reading by all authenticated users.",
+          "params": [
+            {
+              "name": "moduleId",
+              "description": "The unique identifier for a specific course module."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/modules/{moduleId}/lessons/{lessonId}",
+        "definition": {
+          "entityName": "Lesson",
+          "schema": {
+            "$ref": "#/backend/entities/Lesson"
+          },
+          "description": "A subcollection within each module document, containing the lessons that belong to that module. Each document represents a single lesson, identified by `lessonId`. The `moduleId` is implicitly part of the path and explicitly stored within the lesson document. Accessible for reading by all authenticated users.",
+          "params": [
+            {
+              "name": "moduleId",
+              "description": "The unique identifier of the parent course module to which this lesson belongs."
+            },
+            {
+              "name": "lessonId",
+              "description": "The unique identifier for a specific lesson within a module."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to be secure, scalable, and debuggable by strictly adhering to the core design principles and strategy mandates. The primary structure revolves around a top-level collection for 'modules' and a subcollection for 'lessons' within each module.\n\n**Authorization Independence:** In this application, both 'Module' and 'Lesson' entities are public-read for any authenticated user. Since there are no specific ownership or membership attributes that govern access to modules and, in turn, their lessons (e.g., 'ownerId' or 'members' array on a module dictating access to its lessons), there is no need for complex denormalization of authorization context between parent (module) and child (lesson). The authorization rule will simply be `allow read: if request.auth != null;` for both. This direct authorization check on the `request.auth.uid` without `get()` calls ensures full authorization independence, minimizing rule complexity and supporting atomic operations.\n\n**QAPs (Rules are not Filters):**\n1.  **`/modules` Collection:** The query `db.collection(\"modules\").orderBy(\"order\").get()` adheres to QAPs because it intends to retrieve *all* modules that an authenticated user is permitted to see. The security rules will permit reading the entire collection for any authenticated user, thus the query does not rely on rules to filter results; rather, it fetches all allowed documents.\n2.  **`/modules/{moduleId}/lessons` Subcollection:** By structuring lessons as a subcollection under modules (`/modules/{moduleId}/lessons/{lessonId}`), the application queries lessons *specifically* for a given module (`db.collection(\"modules\").doc(id).collection(\"lessons\").orderBy(\"order\").get()`). This inherently satisfies QAPs. The query is naturally scoped to a specific parent module, meaning rules don't have to filter lessons based on a `moduleId` field in a flat collection. Instead, the path itself provides the necessary context, ensuring the query's intent (lessons for *this* module) aligns perfectly with the data retrieved and authorized."
+  }
+}
