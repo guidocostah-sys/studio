@@ -276,6 +276,24 @@ export default function LessonPage() {
         </div>
       `
     }
+  } else if (id === "D3") {
+    displayLesson = {
+      id: "D3",
+      title: "Fechamento",
+      moduleId: "4",
+      content: `
+        <h1>Fechamento</h1>
+        <p className="text-xl leading-relaxed">Se fizer sentido pra você, posso te explicar como funciona.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            A Transição Ideal
+          </h2>
+          <p>O fechamento não deve ser agressivo. Quando você pede permissão para explicar como seu produto funciona ("Se fizer sentido pra você..."), você coloca o prospect no controle, o que reduz drasticamente a resistência e as objeções.</p>
+        </div>
+      `
+    }
   } else {
     displayLesson = {
       id: id as string,
