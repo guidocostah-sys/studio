@@ -6,7 +6,7 @@ import { useRouter, useParams } from "next/navigation"
 import { useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase"
 import { doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, Sparkles, BookOpen, Loader2, Repeat } from "lucide-react"
+import { ChevronLeft, Sparkles, BookOpen, Loader2, Repeat, Layout } from "lucide-react"
 import { AIChatDrawer } from "@/components/ai-assistant"
 import { WhatsappButton } from "@/components/whatsapp-button"
 
@@ -197,6 +197,28 @@ export default function LessonPage() {
             O Ciclo de Vendas
           </h2>
           <p>O processo é simples: Atrair -> Engajar -> Converter. Cada peça de conteúdo que você cria deve servir a um desses propósitos para garantir que sua audiência se transforme em clientes.</p>
+        </div>
+      `
+    }
+  } else if (id === "M2") {
+    displayLesson = {
+      id: "M2",
+      title: "Seu produto",
+      moduleId: "3",
+      content: `
+        <h1>Seu produto</h1>
+        <p className="text-xl leading-relaxed">Você precisa de um produto simples: ebook, curso ou mentoria.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/10 border border-accent/20">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Layout className="w-5 h-5" />
+            Formatos Recomendados
+          </h2>
+          <ul className="space-y-4">
+            <li><strong>E-book:</strong> Ideal para quem quer começar com baixo custo e entregar um guia prático rápido.</li>
+            <li><strong>Curso:</strong> Ótimo para quem já tem uma metodologia validada e quer escalar seu tempo.</li>
+            <li><strong>Mentoria:</strong> O ticket mais alto. Envolve acompanhamento próximo e entrega um resultado acelerado.</li>
+          </ul>
         </div>
       `
     }
