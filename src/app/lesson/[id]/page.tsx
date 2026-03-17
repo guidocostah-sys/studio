@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect } from "react"
@@ -68,6 +67,24 @@ export default function LessonPage() {
         </div>
       `
     }
+  } else if (id === "L2") {
+    displayLesson = {
+      id: "L2",
+      title: "O erro da maioria",
+      moduleId: "1",
+      content: `
+        <h1>O erro da maioria</h1>
+        <p className="text-xl leading-relaxed">As pessoas começam animadas, param em poucos dias e desistem antes de ter resultado. Resultado vem depois da repetição.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-destructive/5 border border-destructive/10">
+          <h2 className="text-destructive flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            Atenção
+          </h2>
+          <p>A empolgação inicial é passageira. O que constrói impérios digitais é a disciplina de repetir o básico bem feito, mesmo nos dias em que você não está motivado.</p>
+        </div>
+      `
+    }
   } else {
     displayLesson = {
       id: id as string,
@@ -116,7 +133,7 @@ export default function LessonPage() {
       <main className="container mx-auto px-4 py-12 max-w-4xl">
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-700">
           <div className="p-1 px-3 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-bold uppercase tracking-wider w-fit mb-6">
-            AULA 1
+            AULA {id === "L1" ? "1" : id === "L2" ? "2" : "3"}
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold font-headline mb-8 leading-tight">
             {displayLesson.title}
