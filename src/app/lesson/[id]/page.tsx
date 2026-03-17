@@ -240,6 +240,24 @@ export default function LessonPage() {
         </div>
       `
     }
+  } else if (id === "D1") {
+    displayLesson = {
+      id: "D1",
+      title: "Como iniciar conversa",
+      moduleId: "4",
+      content: `
+        <h1>Como iniciar conversa</h1>
+        <p className="text-xl leading-relaxed">Mensagem simples: Vi que você curtiu meu vídeo. Posso te mostrar como começar?</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            Abordagem Estratégica
+          </h2>
+          <p>Não tente vender logo de cara. O objetivo da primeira mensagem é abrir um canal de diálogo. Foque em criar uma conexão genuína baseada no interesse que a pessoa já demonstrou no seu conteúdo.</p>
+        </div>
+      `
+    }
   } else {
     displayLesson = {
       id: id as string,

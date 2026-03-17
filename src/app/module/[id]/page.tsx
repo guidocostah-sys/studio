@@ -80,7 +80,7 @@ export default function ModulePage() {
       { id: "M2", title: "Seu produto", duration: "15 min", order: 2 },
       { id: "M3", title: "Primeira venda", duration: "12 min", order: 3 },
     ] : id === "4" ? [
-      { id: "D1", title: "Configurando seu Direct para Vendas", duration: "15 min", order: 1 },
+      { id: "D1", title: "Como iniciar conversa", duration: "15 min", order: 1 },
       { id: "D2", title: "Script de Abordagem Irresistível", duration: "20 min", order: 2 },
       { id: "D3", title: "Quebra de Objeções no Chat", duration: "25 min", order: 3 },
     ] : [
