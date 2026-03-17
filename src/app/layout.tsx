@@ -6,6 +6,7 @@ import { FirebaseClientProvider } from '@/firebase/client-provider';
 export const metadata: Metadata = {
   title: 'Mentalidade Digital: Do Zero à Primeira Venda',
   description: 'Desbloqueie seu potencial e conquiste sua primeira venda com nosso treinamento focado em mentalidade digital.',
+  manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
@@ -28,32 +29,26 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-br" className="dark">
-      <head>
-        <link rel="manifest" href="/manifest.json" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <link rel="apple-touch-icon" href="/app_icon_192.png" />
+      <body className="font-body antialiased min-h-screen bg-background text-foreground selection:bg-accent/30">
+        <FirebaseClientProvider>
+          <main>{children}</main>
+          <Toaster />
+        </FirebaseClientProvider>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
                   navigator.serviceWorker.register('/sw.js').then(function(reg) {
-                    console.log('ServiceWorker registrado com sucesso:', reg.scope);
+                    console.log('PWA: ServiceWorker registrado.');
                   }).catch(function(err) {
-                    console.log('Falha ao registrar ServiceWorker:', err);
+                    console.log('PWA: Falha no registro:', err);
                   });
                 });
               }
             `,
           }}
         />
-      </head>
-      <body className="font-body antialiased min-h-screen bg-background text-foreground selection:bg-accent/30">
-        <FirebaseClientProvider>
-          <main>{children}</main>
-          <Toaster />
-        </FirebaseClientProvider>
       </body>
     </html>
   );
