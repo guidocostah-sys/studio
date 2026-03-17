@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useState, useEffect } from "react"
@@ -10,23 +9,23 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
-import { LogIn, Lock, Mail, Sparkles, UserPlus } from "lucide-react"
+import { LogIn, Lock, Mail, Sparkles, UserPlus, Loader2 } from "lucide-react"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("guidocostah@gmail.com")
-  const [password, setPassword] = useState("guido2008")
+  const [password, setPassword] = useState("guido.digital")
   const [loading, setLoading] = useState(false)
   const [isSignUp, setIsSignUp] = useState(false)
   const router = useRouter()
   const { toast } = useToast()
   const auth = useAuth()
-  const { user } = useUser()
+  const { user, isUserLoading } = useUser()
 
   useEffect(() => {
-    if (user) {
+    if (!isUserLoading && user) {
       router.push("/dashboard")
     }
-  }, [user, router])
+  }, [user, isUserLoading, router])
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -41,15 +40,14 @@ export default function LoginPage() {
       } else {
         await signInWithEmailAndPassword(auth, email, password)
       }
-      // O redirecionamento é feito pelo useEffect ao detectar o 'user'
     } catch (error: any) {
       setLoading(false)
       let message = "Ocorreu um erro ao processar sua solicitação."
       
       if (error.code === 'auth/user-not-found') {
         message = "Usuário não encontrado. Verifique o e-mail ou crie uma conta."
-      } else if (error.code === 'auth/wrong-password') {
-        message = "Senha incorreta. Tente novamente."
+      } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        message = "Credenciais incorretas. Tente novamente."
       } else if (error.code === 'auth/invalid-email') {
         message = "O formato do e-mail é inválido."
       } else if (error.code === 'auth/email-already-in-use') {
@@ -64,6 +62,14 @@ export default function LoginPage() {
         description: message,
       })
     }
+  }
+
+  if (isUserLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-background">
+        <Loader2 className="w-12 h-12 text-accent animate-spin" />
+      </div>
+    )
   }
 
   return (
@@ -122,7 +128,7 @@ export default function LoginPage() {
             <CardFooter className="flex flex-col gap-4">
               <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" disabled={loading}>
                 {loading ? (
-                  <div className="w-5 h-5 border-2 border-accent-foreground border-t-transparent rounded-full animate-spin mr-2" />
+                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
                 ) : isSignUp ? (
                   <UserPlus className="w-4 h-4 mr-2" />
                 ) : (
