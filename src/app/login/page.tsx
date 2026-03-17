@@ -29,6 +29,8 @@ export default function LoginPage() {
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (loading) return
+    
     setLoading(true)
     try {
       if (isSignUp) {
@@ -45,13 +47,13 @@ export default function LoginPage() {
       let message = "Ocorreu um erro ao processar sua solicitação."
       
       if (error.code === 'auth/user-not-found') {
-        message = "Usuário não encontrado. Verifique o e-mail ou crie uma conta."
+        message = "Usuário não encontrado. Se você é novo, clique em 'Cadastre-se agora'."
       } else if (error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
-        message = "Credenciais incorretas. Tente novamente."
+        message = "Credenciais incorretas. Verifique seu e-mail e senha."
       } else if (error.code === 'auth/invalid-email') {
         message = "O formato do e-mail é inválido."
       } else if (error.code === 'auth/email-already-in-use') {
-        message = "Este e-mail já está sendo usado por outra conta."
+        message = "Este e-mail já está sendo usado. Tente fazer login."
       } else if (error.code === 'auth/weak-password') {
         message = "A senha deve ter pelo menos 6 caracteres."
       }
@@ -64,7 +66,7 @@ export default function LoginPage() {
     }
   }
 
-  if (isUserLoading) {
+  if (isUserLoading || (user && !isUserLoading)) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
         <Loader2 className="w-12 h-12 text-accent animate-spin" />
@@ -143,7 +145,7 @@ export default function LoginPage() {
                 className="w-full text-muted-foreground hover:text-white"
                 onClick={() => setIsSignUp(!isSignUp)}
               >
-                {isSignUp ? "Já tem uma conta? Faça login" : "Não tem uma conta? Cadastre-se"}
+                {isSignUp ? "Já tem uma conta? Faça login" : "Não tem conta? Cadastre-se agora"}
               </Button>
             </CardFooter>
           </form>

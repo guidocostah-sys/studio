@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useAuth, useCollection, useUser, useMemoFirebase } from "@/firebase"
+import { useAuth, useCollection, useUser, useMemoFirebase, useFirebase } from "@/firebase"
 import { signOut } from "firebase/auth"
 import { collection, query, orderBy } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
@@ -134,5 +134,3 @@ export default function Dashboard() {
     </div>
   )
 }
-
-import { useFirebase } from "@/firebase"
