@@ -1,83 +1,66 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
-import { auth, db } from "@/lib/firebase"
-import { onAuthStateChanged, signOut } from "firebase/auth"
-import { collection, query, orderBy, getDocs } from "firebase/firestore"
+import { useAuth, useCollection, useUser, useMemoFirebase } from "@/firebase"
+import { signOut } from "firebase/auth"
+import { collection, query, orderBy } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { LogOut, BookOpen, ChevronRight, User } from "lucide-react"
+import { LogOut, BookOpen, ChevronRight, User as UserIcon, Loader2 } from "lucide-react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { useEffect } from "react"
 
 interface Module {
   id: string
-  nome: string
-  descricao: string
-  ordem: number
+  name: string
+  description?: string
+  order: number
 }
 
 export default function Dashboard() {
-  const [modules, setModules] = useState<Module[]>([])
-  const [loading, setLoading] = useState(true)
-  const [userName, setUserName] = useState("")
+  const { user, isUserLoading } = useUser()
+  const auth = useAuth()
+  const { firestore } = useFirebase()
   const router = useRouter()
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        router.push("/login")
-      } else {
-        setUserName(user.email?.split("@")[0] || "Estudante")
-        await fetchModules()
-      }
-    })
-    return () => unsubscribe()
-  }, [router])
-
-  const fetchModules = async () => {
-    try {
-      const q = query(collection(db, "modulos"), orderBy("ordem"))
-      const querySnapshot = await getDocs(q)
-      const mods: Module[] = []
-      querySnapshot.forEach((doc) => {
-        mods.push({ id: doc.id, ...doc.data() } as Module)
-      })
-      
-      // If Firestore is empty, we'll show dummy data for demo purposes
-      if (mods.length === 0) {
-        setModules([
-          { id: "1", nome: "Mentalidade de Sucesso", descricao: "Fundamentos para uma carreira digital de impacto.", ordem: 1 },
-          { id: "2", nome: "Estratégias Digitais", descricao: "Como navegar no ecossistema moderno.", ordem: 2 },
-          { id: "3", nome: "Foco e Produtividade", descricao: "Maximizando seus resultados diários.", ordem: 3 },
-        ])
-      } else {
-        setModules(mods)
-      }
-    } catch (error) {
-      console.error("Error fetching modules:", error)
-    } finally {
-      setLoading(false)
+    if (!isUserLoading && !user) {
+      router.push("/login")
     }
-  }
+  }, [user, isUserLoading, router])
+
+  const modulesQuery = useMemoFirebase(() => {
+    if (!firestore) return null
+    return query(collection(firestore, "modules"), orderBy("order"))
+  }, [firestore])
+
+  const { data: modules, isLoading: isModulesLoading } = useCollection<Module>(modulesQuery)
 
   const handleLogout = async () => {
     await signOut(auth)
     router.push("/login")
   }
 
-  if (loading) {
+  if (isUserLoading || isModulesLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
-        <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
+        <Loader2 className="w-12 h-12 text-accent animate-spin" />
       </div>
     )
   }
 
+  const userName = user?.email?.split("@")[0] || "Estudante"
+
+  // Fallback data for demo if collection is empty
+  const displayModules = modules && modules.length > 0 ? modules : [
+    { id: "1", name: "Mentalidade", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
+    { id: "2", name: "Estratégias Digitais", description: "Como navegar no ecossistema moderno.", order: 2 },
+    { id: "3", name: "Foco e Produtividade", description: "Maximizando seus resultados diários.", order: 3 },
+  ]
+
   return (
     <div className="min-h-screen bg-background pb-12">
-      {/* Header */}
       <header className="sticky top-0 z-10 border-b border-white/5 bg-background/80 backdrop-blur-xl">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -88,7 +71,7 @@ export default function Dashboard() {
           </div>
           <div className="flex items-center gap-4">
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/50 border border-white/5">
-              <User className="w-4 h-4 text-muted-foreground" />
+              <UserIcon className="w-4 h-4 text-muted-foreground" />
               <span className="text-sm font-medium capitalize">{userName}</span>
             </div>
             <Button variant="ghost" size="icon" onClick={handleLogout} className="text-muted-foreground hover:text-destructive">
@@ -98,7 +81,6 @@ export default function Dashboard() {
         </div>
       </header>
 
-      {/* Hero */}
       <section className="container mx-auto px-4 py-12">
         <div className="mb-10 animate-in fade-in slide-in-from-left-4 duration-700">
           <h1 className="text-4xl font-bold font-headline mb-4">Bem-vindo, {userName}!</h1>
@@ -107,9 +89,8 @@ export default function Dashboard() {
           </p>
         </div>
 
-        {/* Modules Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {modules.map((module, index) => {
+          {displayModules.map((module, index) => {
             const placeholder = PlaceHolderImages[index % PlaceHolderImages.length];
             return (
               <Card 
@@ -121,7 +102,7 @@ export default function Dashboard() {
                 <div className="relative h-48 w-full overflow-hidden">
                   <Image 
                     src={placeholder.imageUrl} 
-                    alt={module.nome}
+                    alt={module.name}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-110"
                     data-ai-hint={placeholder.imageHint}
@@ -129,13 +110,13 @@ export default function Dashboard() {
                   <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60" />
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 rounded-full bg-accent/20 border border-accent/30 text-accent text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
-                      Módulo {module.ordem}
+                      Módulo {module.order}
                     </span>
                   </div>
                 </div>
                 <CardHeader>
-                  <CardTitle className="text-xl font-headline group-hover:text-accent transition-colors">{module.nome}</CardTitle>
-                  <CardDescription className="line-clamp-2">{module.descricao}</CardDescription>
+                  <CardTitle className="text-xl font-headline group-hover:text-accent transition-colors">{module.name}</CardTitle>
+                  <CardDescription className="line-clamp-2">{module.description || "Inicie seus estudos neste módulo."}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex items-center justify-between pt-2">
@@ -153,3 +134,5 @@ export default function Dashboard() {
     </div>
   )
 }
+
+import { useFirebase } from "@/firebase"

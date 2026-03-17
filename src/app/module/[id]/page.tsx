@@ -1,82 +1,66 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import { useRouter, useParams } from "next/navigation"
-import { auth, db } from "@/lib/firebase"
-import { onAuthStateChanged } from "firebase/auth"
-import { collection, query, where, orderBy, getDocs, doc, getDoc } from "firebase/firestore"
+import { useUser, useDoc, useCollection, useMemoFirebase, useFirestore } from "@/firebase"
+import { collection, query, orderBy, doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { ChevronLeft, PlayCircle, Clock, ArrowRight } from "lucide-react"
+import { ChevronLeft, PlayCircle, Clock, ArrowRight, Loader2 } from "lucide-react"
+import { useEffect } from "react"
 
 interface Lesson {
   id: string
-  titulo: string
-  duracao: string
-  ordem: number
+  title: string
+  duration: string
+  order: number
+}
+
+interface Module {
+  id: string
+  name: string
 }
 
 export default function ModulePage() {
   const { id } = useParams()
-  const [lessons, setLessons] = useState<Lesson[]>([])
-  const [moduleName, setModuleName] = useState("")
-  const [loading, setLoading] = useState(true)
+  const { user, isUserLoading } = useUser()
+  const firestore = useFirestore()
   const router = useRouter()
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        router.push("/login")
-      } else {
-        await fetchModuleData()
-      }
-    })
-    return () => unsubscribe()
-  }, [id, router])
-
-  const fetchModuleData = async () => {
-    try {
-      // Fetch module name
-      const moduleDoc = await getDoc(doc(db, "modulos", id as string))
-      if (moduleDoc.exists()) {
-        setModuleName(moduleDoc.data().nome)
-      } else {
-        setModuleName("Módulo Especial")
-      }
-
-      // Fetch lessons
-      const q = query(collection(db, "aulas"), where("modulo", "==", id), orderBy("ordem"))
-      const querySnapshot = await getDocs(q)
-      const less: Lesson[] = []
-      querySnapshot.forEach((doc) => {
-        less.push({ id: doc.id, ...doc.data() } as Lesson)
-      })
-
-      // Dummy data if empty
-      if (less.length === 0) {
-        setLessons([
-          { id: "L1", titulo: "O que é Mentalidade Digital?", duracao: "12 min", ordem: 1 },
-          { id: "L2", titulo: "Quebrando Paradigmas do Passado", duracao: "15 min", ordem: 2 },
-          { id: "L3", titulo: "A Economia da Atenção", duracao: "20 min", ordem: 3 },
-          { id: "L4", titulo: "Construindo Hábitos de Sucesso", duracao: "18 min", ordem: 4 },
-        ])
-      } else {
-        setLessons(less)
-      }
-    } catch (error) {
-      console.error("Error fetching module data:", error)
-    } finally {
-      setLoading(false)
+    if (!isUserLoading && !user) {
+      router.push("/login")
     }
-  }
+  }, [user, isUserLoading, router])
 
-  if (loading) {
+  const moduleRef = useMemoFirebase(() => {
+    if (!firestore || !id) return null
+    return doc(firestore, "modules", id as string)
+  }, [firestore, id])
+
+  const { data: moduleData, isLoading: isModuleLoading } = useDoc<Module>(moduleRef)
+
+  const lessonsQuery = useMemoFirebase(() => {
+    if (!firestore || !id) return null
+    return query(collection(firestore, "modules", id as string, "lessons"), orderBy("order"))
+  }, [firestore, id])
+
+  const { data: lessons, isLoading: isLessonsLoading } = useCollection<Lesson>(lessonsQuery)
+
+  if (isUserLoading || isModuleLoading || isLessonsLoading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-background">
-        <div className="w-12 h-12 border-4 border-accent border-t-transparent rounded-full animate-spin"></div>
+        <Loader2 className="w-12 h-12 text-accent animate-spin" />
       </div>
     )
   }
+
+  const moduleName = moduleData?.name || "Módulo Especial"
+  const displayLessons = lessons && lessons.length > 0 ? lessons : [
+    { id: "L1", title: "O que é Mentalidade Digital?", duration: "12 min", order: 1 },
+    { id: "L2", title: "Quebrando Paradigmas do Passado", duration: "15 min", order: 2 },
+    { id: "L3", title: "A Economia da Atenção", duration: "20 min", order: 3 },
+    { id: "L4", title: "Construindo Hábitos de Sucesso", duration: "18 min", order: 4 },
+  ]
 
   return (
     <div className="min-h-screen bg-background pb-12">
@@ -96,7 +80,7 @@ export default function ModulePage() {
               <h1 className="text-4xl font-bold font-headline">{moduleName}</h1>
             </div>
             <div className="flex items-center gap-2 text-muted-foreground bg-secondary/30 px-4 py-2 rounded-full border border-white/5">
-              <span className="text-sm font-medium">{lessons.length} aulas disponíveis</span>
+              <span className="text-sm font-medium">{displayLessons.length} aulas disponíveis</span>
             </div>
           </div>
         </div>
@@ -109,7 +93,7 @@ export default function ModulePage() {
             Conteúdo Programático
           </h2>
           
-          {lessons.map((lesson, index) => (
+          {displayLessons.map((lesson, index) => (
             <Card 
               key={lesson.id} 
               className="group border-white/5 glass-card cursor-pointer hover:border-accent/40 transition-all duration-300 animate-in fade-in slide-in-from-right-4"
@@ -119,10 +103,10 @@ export default function ModulePage() {
               <CardContent className="p-0">
                 <div className="flex items-center p-5">
                   <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center mr-5 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
-                    <span className="text-lg font-bold">{lesson.ordem}</span>
+                    <span className="text-lg font-bold">{lesson.order}</span>
                   </div>
                   <div className="flex-1">
-                    <h3 className="font-semibold text-lg group-hover:text-accent transition-colors">{lesson.titulo}</h3>
+                    <h3 className="font-semibold text-lg group-hover:text-accent transition-colors">{lesson.title}</h3>
                     <div className="flex items-center gap-4 mt-1">
                       <div className="flex items-center text-xs text-muted-foreground">
                         <PlayCircle className="w-3 h-3 mr-1" />
@@ -130,7 +114,7 @@ export default function ModulePage() {
                       </div>
                       <div className="flex items-center text-xs text-muted-foreground">
                         <Clock className="w-3 h-3 mr-1" />
-                        {lesson.duracao}
+                        {lesson.duration}
                       </div>
                     </div>
                   </div>
