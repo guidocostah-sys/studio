@@ -71,7 +71,7 @@ export default function ModulePage() {
       { id: "L2", title: "O erro da maioria", duration: "12 min", order: 2 },
       { id: "L3", title: "Disciplina vence motivação", duration: "15 min", order: 3 },
     ] : id === "2" ? [
-      { id: "V1", title: "A Anatomia de um Viral", duration: "15 min", order: 1 },
+      { id: "V1", title: "O segredo dos vídeos virais", duration: "12 min", order: 1 },
       { id: "V2", title: "Ganchos que Prendem a Atenção", duration: "18 min", order: 2 },
     ] : id === "3" ? [
       { id: "M1", title: "Estratégias de Monetização", duration: "25 min", order: 1 },

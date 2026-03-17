@@ -29,11 +29,22 @@ export default function LessonPage() {
     }
   }, [user, isUserLoading, router])
 
+  // Map lesson prefixes to module IDs for the demo
+  const getModuleId = (lessonId: string) => {
+    if (lessonId.startsWith('L')) return '1';
+    if (lessonId.startsWith('V')) return '2';
+    if (lessonId.startsWith('M')) return '3';
+    if (lessonId.startsWith('D')) return '4';
+    if (lessonId.startsWith('E')) return '5';
+    return '1';
+  }
+
+  const currentModuleId = getModuleId(id as string);
+
   const lessonRef = useMemoFirebase(() => {
     if (!firestore || !id) return null
-    // Assuming '1' is the moduleId for Mentalidade Digital based on dashboard data
-    return doc(firestore, "modules", "1", "lessons", id as string)
-  }, [firestore, id])
+    return doc(firestore, "modules", currentModuleId, "lessons", id as string)
+  }, [firestore, id, currentModuleId])
 
   const { data: lesson, isLoading: isLessonLoading } = useDoc<LessonData>(lessonRef)
 
@@ -104,22 +115,36 @@ export default function LessonPage() {
         </div>
       `
     }
+  } else if (id === "V1") {
+    displayLesson = {
+      id: "V1",
+      title: "O segredo dos vídeos virais",
+      moduleId: "2",
+      content: `
+        <h1>O segredo dos vídeos virais</h1>
+        <p className="text-xl leading-relaxed">Todo vídeo viral tem 3 coisas: um começo forte, retenção e uma mensagem simples.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            Os 3 Pilares
+          </h2>
+          <ul>
+            <li><strong>Começo Forte (Hook):</strong> Você tem 3 segundos para parar o scroll.</li>
+            <li><strong>Retenção:</strong> Entregue o que prometeu de forma dinâmica.</li>
+            <li><strong>Mensagem Simples:</strong> Não tente falar de tudo. Foque em uma única ideia clara.</li>
+          </ul>
+        </div>
+      `
+    }
   } else {
     displayLesson = {
       id: id as string,
-      title: "O que é Mentalidade Digital?",
-      moduleId: "1",
+      title: "Aula em Preparação",
+      moduleId: currentModuleId,
       content: `
-        <h1>Mentalidade Digital</h1>
-        <p>O mundo mudou de forma irrevogável nos últimos 20 anos. O que antes era opcional, hoje é fundamental: o entendimento de como a tecnologia molda nossas interações, nosso trabalho e nossa economia.</p>
-        
-        <h2>Os Pilares da Mentalidade Digital</h2>
-        <p>Não se trata apenas de usar ferramentas, mas de entender a lógica por trás delas. Os principais pilares são:</p>
-        <ul>
-          <li><strong>Adaptabilidade:</strong> A capacidade de aprender e desaprender rapidamente.</li>
-          <li><strong>Orientação a Dados:</strong> Tomar decisões baseadas em evidências, não apenas intuição.</li>
-          <li><strong>Colaboração Distribuída:</strong> Trabalhar de forma eficiente com pessoas em qualquer lugar do mundo.</li>
-        </ul>
+        <h1>Em breve</h1>
+        <p>Estamos preparando o melhor conteúdo para você. Volte em breve para conferir os detalhes desta aula.</p>
       `
     }
   }
@@ -152,7 +177,7 @@ export default function LessonPage() {
       <main className="container mx-auto px-4 py-12 max-w-4xl">
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-700">
           <div className="p-1 px-3 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-bold uppercase tracking-wider w-fit mb-6">
-            AULA {id === "L1" ? "1" : id === "L2" ? "2" : id === "L3" ? "3" : "4"}
+            AULA {displayLesson.id.replace(/\D/g, '') || "1"}
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold font-headline mb-8 leading-tight">
             {displayLesson.title}
