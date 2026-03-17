@@ -1,40 +1,40 @@
 {
   "placeholderImages": [
     {
-      "id": "module-intro",
-      "description": "Mindset introduction background",
-      "imageUrl": "https://picsum.photos/seed/mindset1/800/600",
-      "imageHint": "mindset brain"
+      "id": "module-mindset",
+      "description": "Mindset de Sucesso e Crescimento",
+      "imageUrl": "https://picsum.photos/seed/mindset-success/800/600",
+      "imageHint": "business mindset"
     },
     {
       "id": "module-viral",
-      "description": "Viral video content",
-      "imageUrl": "https://picsum.photos/seed/viral1/800/600",
-      "imageHint": "viral video"
+      "description": "Criação de Vídeos e Redes Sociais",
+      "imageUrl": "https://picsum.photos/seed/viral-content/800/600",
+      "imageHint": "social media"
     },
     {
-      "id": "module-digital",
-      "description": "Digital landscape",
-      "imageUrl": "https://picsum.photos/seed/digital1/800/600",
-      "imageHint": "digital technology"
+      "id": "module-money",
+      "description": "Estratégias de Monetização e Lucro",
+      "imageUrl": "https://picsum.photos/seed/money-online/800/600",
+      "imageHint": "online business"
     },
     {
-      "id": "module-focus",
-      "description": "Person focusing",
-      "imageUrl": "https://picsum.photos/seed/focus1/800/600",
-      "imageHint": "focus concentration"
-    },
-    {
-      "id": "module-sales",
-      "description": "Sales and direct messaging",
-      "imageUrl": "https://picsum.photos/seed/sales1/800/600",
-      "imageHint": "sales chat"
+      "id": "module-direct",
+      "description": "Vendas e Atendimento no Direct",
+      "imageUrl": "https://picsum.photos/seed/sales-chat/800/600",
+      "imageHint": "customer service"
     },
     {
       "id": "module-execution",
-      "description": "Hands on work execution",
-      "imageUrl": "https://picsum.photos/seed/exec1/800/600",
-      "imageHint": "working fast"
+      "description": "Foco em Execução e Resultados",
+      "imageUrl": "https://picsum.photos/seed/work-hard/800/600",
+      "imageHint": "productivity action"
+    },
+    {
+      "id": "module-strategy",
+      "description": "Estratégia e Planejamento Digital",
+      "imageUrl": "https://picsum.photos/seed/digital-strategy/800/600",
+      "imageHint": "strategy growth"
     }
   ]
 }
