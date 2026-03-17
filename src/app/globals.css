@@ -11,7 +11,7 @@
     --popover: 223 21% 6%;
     --popover-foreground: 210 20% 98%;
     --primary: 145 100% 39%; /* #00C853 */
-    --primary-foreground: 210 20% 98%;
+    --primary-foreground: 223 21% 6%;
     --secondary: 223 15% 12%;
     --secondary-foreground: 210 20% 98%;
     --muted: 223 15% 15%;
@@ -23,7 +23,7 @@
     --border: 223 15% 15%;
     --input: 223 15% 15%;
     --ring: 151 100% 45%;
-    --radius: 1.25rem; /* 20px */
+    --radius: 0.75rem; /* 12px */
   }
 }
 
@@ -42,6 +42,8 @@
 
 .bg-brand-gradient {
   background: linear-gradient(135deg, #00E676, #00C853);
+  color: #0D0F14;
+  font-weight: 700;
 }
 
 .lesson-content h1 { @apply text-3xl font-bold mb-4 font-headline text-white; }
