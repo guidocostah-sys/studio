@@ -1,5 +1,13 @@
 
-// Service Worker básico para permitir a instalação do PWA
+// Service Worker básico para permitir a instalação PWA
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(clients.claim());
+});
+
 self.addEventListener('fetch', (event) => {
-  // O navegador exige um evento de fetch para considerar o app instalável
+  // Necessário para o critério de instalação do Chrome
 });
