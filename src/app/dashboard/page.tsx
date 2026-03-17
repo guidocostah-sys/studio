@@ -54,16 +54,17 @@ export default function Dashboard() {
 
   const userName = user?.email?.split("@")[0] || "Estudante"
 
-  // Fallback data reflecting requested modules
+  // Fallback data reflecting requested modules including the new 'Execução' module
   const displayModules = modules && modules.length > 0 ? modules : [
     { id: "1", name: "Mentalidade Digital", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
     { id: "2", name: "Vídeos Virais", description: "A arte de criar conteúdos que se espalham sozinhos.", order: 2 },
     { id: "3", name: "Como Ganhar Dinheiro", description: "Estratégias práticas para monetizar seu conhecimento digital.", order: 3 },
     { id: "4", name: "Vendas no Direct", description: "Domine a arte de converter seguidores em clientes via chat.", order: 4 },
+    { id: "5", name: "Execução", description: "Hora de colocar a mão na massa e fazer acontecer.", order: 5 },
   ]
 
-  // Mock progress data for demonstration
-  const progressPercentage = 25;
+  // Mock progress data for demonstration (updated to reflect 5 modules)
+  const progressPercentage = 20;
 
   return (
     <div className="min-h-screen bg-background pb-12">
@@ -126,7 +127,7 @@ export default function Dashboard() {
               </div>
             </div>
             <Progress value={progressPercentage} className="h-4 bg-secondary/50" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mt-8">
               <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/5">
                 <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-500">
                   <CheckCircle2 className="w-6 h-6" />
@@ -160,6 +161,15 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-bold uppercase">Módulo 4</p>
+                  <p className="font-bold">Bloqueado</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/5 opacity-50">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-muted-foreground">
+                  <Lock className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground font-bold uppercase">Módulo 5</p>
                   <p className="font-bold">Bloqueado</p>
                 </div>
               </div>

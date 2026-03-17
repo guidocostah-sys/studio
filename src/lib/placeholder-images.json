@@ -29,6 +29,12 @@
       "description": "Sales and direct messaging",
       "imageUrl": "https://picsum.photos/seed/sales1/800/600",
       "imageHint": "sales chat"
+    },
+    {
+      "id": "module-execution",
+      "description": "Hands on work execution",
+      "imageUrl": "https://picsum.photos/seed/exec1/800/600",
+      "imageHint": "working fast"
     }
   ]
 }

@@ -59,6 +59,7 @@ export default function ModulePage() {
     id === "2" ? "Vídeos Virais" : 
     id === "3" ? "Como Ganhar Dinheiro" : 
     id === "4" ? "Vendas no Direct" :
+    id === "5" ? "Execução" :
     "Módulo Especial"
   )
   
@@ -74,10 +75,13 @@ export default function ModulePage() {
     ] : id === "3" ? [
       { id: "M1", title: "Estratégias de Monetização", duration: "25 min", order: 1 },
       { id: "M2", title: "Fechando suas Primeiras Vendas", duration: "30 min", order: 2 },
-    ] : [
+    ] : id === "4" ? [
       { id: "D1", title: "Configurando seu Direct para Vendas", duration: "15 min", order: 1 },
       { id: "D2", title: "Script de Abordagem Irresistível", duration: "20 min", order: 2 },
       { id: "D3", title: "Quebra de Objeções no Chat", duration: "25 min", order: 3 },
+    ] : [
+      { id: "E1", title: "Plano de Ação Semanal", duration: "15 min", order: 1 },
+      { id: "E2", title: "Rotina de Produção Infalível", duration: "20 min", order: 2 },
     ]
   )
 
