@@ -52,11 +52,11 @@ export default function Dashboard() {
 
   const userName = user?.email?.split("@")[0] || "Estudante"
 
-  // Fallback data for demo if collection is empty
+  // Fallback data reflecting requested modules
   const displayModules = modules && modules.length > 0 ? modules : [
     { id: "1", name: "Mentalidade", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
-    { id: "2", name: "Estratégias Digitais", description: "Como navegar no ecossistema moderno.", order: 2 },
-    { id: "3", name: "Foco e Produtividade", description: "Maximizando seus resultados diários.", order: 3 },
+    { id: "2", name: "Vídeos virais", description: "A arte de criar conteúdos que se espalham sozinhos.", order: 2 },
+    { id: "3", name: "Estratégias Digitais", description: "Como navegar no ecossistema moderno.", order: 3 },
   ]
 
   return (

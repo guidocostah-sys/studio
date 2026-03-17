@@ -7,6 +7,12 @@
       "imageHint": "mindset brain"
     },
     {
+      "id": "module-viral",
+      "description": "Viral video content",
+      "imageUrl": "https://picsum.photos/seed/viral1/800/600",
+      "imageHint": "viral video"
+    },
+    {
       "id": "module-digital",
       "description": "Digital landscape",
       "imageUrl": "https://picsum.photos/seed/digital1/800/600",
