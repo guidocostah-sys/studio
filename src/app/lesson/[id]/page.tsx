@@ -5,7 +5,7 @@ import { useRouter, useParams } from "next/navigation"
 import { useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase"
 import { doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, Sparkles, BookOpen, Loader2 } from "lucide-react"
+import { ChevronLeft, Sparkles, BookOpen, Loader2, Repeat } from "lucide-react"
 import { AIChatDrawer } from "@/components/ai-assistant"
 import { WhatsappButton } from "@/components/whatsapp-button"
 
@@ -158,6 +158,24 @@ export default function LessonPage() {
             <h3 className="text-accent font-bold mb-2">3. Frase Forte (CTA)</h3>
             <p className="text-sm">Termine com autoridade e chame para uma ação clara (curtir, comentar ou seguir).</p>
           </div>
+        </div>
+      `
+    }
+  } else if (id === "V3") {
+    displayLesson = {
+      id: "V3",
+      title: "Frequência",
+      moduleId: "2",
+      content: `
+        <h1>Frequência</h1>
+        <p className="text-xl leading-relaxed">Quem cresce posta todos os dias. Quem posta mais, aprende mais rápido.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/10 border border-accent/20">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Repeat className="w-5 h-5" />
+            Lei da Postagem
+          </h2>
+          <p>No digital, a quantidade precede a qualidade no início. Quanto mais você posta, mais dados você tem, e mais rápido você entende o que seu público gosta. Não espere a perfeição para postar.</p>
         </div>
       `
     }

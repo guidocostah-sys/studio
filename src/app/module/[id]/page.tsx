@@ -72,6 +72,7 @@ export default function ModulePage() {
     ] : id === "2" ? [
       { id: "V1", title: "O segredo dos vídeos virais", duration: "12 min", order: 1 },
       { id: "V2", title: "Estrutura do vídeo", duration: "15 min", order: 2 },
+      { id: "V3", title: "Frequência", duration: "10 min", order: 3 },
     ] : id === "3" ? [
       { id: "M1", title: "Estratégias de Monetização", duration: "25 min", order: 1 },
       { id: "M2", title: "Fechando suas Primeiras Vendas", duration: "30 min", order: 2 },
