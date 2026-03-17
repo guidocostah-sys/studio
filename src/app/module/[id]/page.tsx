@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useRouter, useParams } from "next/navigation"
@@ -72,7 +71,7 @@ export default function ModulePage() {
       { id: "L3", title: "Disciplina vence motivação", duration: "15 min", order: 3 },
     ] : id === "2" ? [
       { id: "V1", title: "O segredo dos vídeos virais", duration: "12 min", order: 1 },
-      { id: "V2", title: "Ganchos que Prendem a Atenção", duration: "18 min", order: 2 },
+      { id: "V2", title: "Estrutura do vídeo", duration: "15 min", order: 2 },
     ] : id === "3" ? [
       { id: "M1", title: "Estratégias de Monetização", duration: "25 min", order: 1 },
       { id: "M2", title: "Fechando suas Primeiras Vendas", duration: "30 min", order: 2 },

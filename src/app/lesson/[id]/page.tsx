@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useEffect } from "react"
@@ -75,7 +74,7 @@ export default function LessonPage() {
             <Sparkles className="w-5 h-5" />
             Ponto Chave
           </h2>
-          <p>O segredo do sucesso no digital não é a técnica secreta, mas a sua capacidade de manter o foco e a execução constante mesmo quando os resultados imediatos não aparecem.</p>
+          <p>O segredo do success no digital não é a técnica secreta, mas a sua capacidade de manter o foco e a execução constante mesmo quando os resultados imediatos não aparecem.</p>
         </div>
       `
     }
@@ -134,6 +133,31 @@ export default function LessonPage() {
             <li><strong>Retenção:</strong> Entregue o que prometeu de forma dinâmica.</li>
             <li><strong>Mensagem Simples:</strong> Não tente falar de tudo. Foque em uma única ideia clara.</li>
           </ul>
+        </div>
+      `
+    }
+  } else if (id === "V2") {
+    displayLesson = {
+      id: "V2",
+      title: "Estrutura do vídeo",
+      moduleId: "2",
+      content: `
+        <h1>Estrutura do vídeo</h1>
+        <p className="text-xl leading-relaxed">Use sempre: 1. Gancho nos primeiros 3 segundos. 2. Desenvolvimento. 3. Frase forte no final.</p>
+        
+        <div className="mt-8 space-y-4">
+          <div className="p-5 rounded-xl bg-white/5 border border-white/10">
+            <h3 className="text-accent font-bold mb-2">1. Gancho (0-3s)</h3>
+            <p className="text-sm">Prenda a atenção imediatamente com uma pergunta, um resultado ou algo visual impactante.</p>
+          </div>
+          <div className="p-5 rounded-xl bg-white/5 border border-white/10">
+            <h3 className="text-accent font-bold mb-2">2. Desenvolvimento</h3>
+            <p className="text-sm">Entregue o valor de forma rápida. Sem enrolação. O espectador quer a solução prometida no gancho.</p>
+          </div>
+          <div className="p-5 rounded-xl bg-white/5 border border-white/10">
+            <h3 className="text-accent font-bold mb-2">3. Frase Forte (CTA)</h3>
+            <p className="text-sm">Termine com autoridade e chame para uma ação clara (curtir, comentar ou seguir).</p>
+          </div>
         </div>
       `
     }
