@@ -54,13 +54,17 @@ export default function ModulePage() {
     )
   }
 
-  const moduleName = moduleData?.name || "Módulo Especial"
-  const displayLessons = lessons && lessons.length > 0 ? lessons : [
-    { id: "L1", title: "O que é Mentalidade Digital?", duration: "12 min", order: 1 },
-    { id: "L2", title: "Quebrando Paradigmas do Passado", duration: "15 min", order: 2 },
+  const moduleName = moduleData?.name || (id === "1" ? "Mentalidade" : id === "2" ? "Vídeos virais" : "Módulo Especial")
+  
+  // Custom lessons fallback based on the module ID
+  const displayLessons = lessons && lessons.length > 0 ? lessons : (id === "1" || id === "Mentalidade" ? [
+    { id: "L1", title: "O começo de tudo", duration: "10 min", order: 1 },
+    { id: "L2", title: "O que é Mentalidade Digital?", duration: "12 min", order: 2 },
     { id: "L3", title: "A Economia da Atenção", duration: "20 min", order: 3 },
-    { id: "L4", title: "Construindo Hábitos de Sucesso", duration: "18 min", order: 4 },
-  ]
+  ] : [
+    { id: "V1", title: "A Anatomia de um Viral", duration: "15 min", order: 1 },
+    { id: "V2", title: "Ganchos que Prendem a Atenção", duration: "18 min", order: 2 },
+  ])
 
   return (
     <div className="min-h-screen bg-background pb-12">
