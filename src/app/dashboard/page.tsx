@@ -59,10 +59,11 @@ export default function Dashboard() {
     { id: "1", name: "Mentalidade Digital", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
     { id: "2", name: "Vídeos Virais", description: "A arte de criar conteúdos que se espalham sozinhos.", order: 2 },
     { id: "3", name: "Como Ganhar Dinheiro", description: "Estratégias práticas para monetizar seu conhecimento digital.", order: 3 },
+    { id: "4", name: "Vendas no Direct", description: "Domine a arte de converter seguidores em clientes via chat.", order: 4 },
   ]
 
   // Mock progress data for demonstration
-  const progressPercentage = 33;
+  const progressPercentage = 25;
 
   return (
     <div className="min-h-screen bg-background pb-12">
@@ -125,7 +126,7 @@ export default function Dashboard() {
               </div>
             </div>
             <Progress value={progressPercentage} className="h-4 bg-secondary/50" />
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
               <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/5">
                 <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-green-500">
                   <CheckCircle2 className="w-6 h-6" />
@@ -141,7 +142,7 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <p className="text-xs text-accent font-bold uppercase">Módulo 2</p>
-                  <p className="font-bold">Em andamento</p>
+                  <p className="font-bold">Em aula</p>
                 </div>
               </div>
               <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/5 opacity-50">
@@ -150,6 +151,15 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground font-bold uppercase">Módulo 3</p>
+                  <p className="font-bold">Bloqueado</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/5 opacity-50">
+                <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-muted-foreground">
+                  <Lock className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground font-bold uppercase">Módulo 4</p>
                   <p className="font-bold">Bloqueado</p>
                 </div>
               </div>
@@ -163,7 +173,7 @@ export default function Dashboard() {
             <h2 className="text-2xl font-bold font-headline">Sua Trilha de Conhecimento</h2>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
             {displayModules.map((module, index) => {
               const placeholder = PlaceHolderImages[index % PlaceHolderImages.length];
               const isCompleted = index === 0;
@@ -177,7 +187,7 @@ export default function Dashboard() {
                   style={{ animationDelay: `${index * 150}ms` }}
                   onClick={() => !isLocked && router.push(`/module/${module.id}`)}
                 >
-                  <div className="relative h-56 w-full overflow-hidden">
+                  <div className="relative h-64 w-full overflow-hidden">
                     <Image 
                       src={placeholder.imageUrl} 
                       alt={module.name}
@@ -207,11 +217,11 @@ export default function Dashboard() {
                       )}
                     </div>
                   </div>
-                  <CardHeader className="relative -mt-8 bg-background/50 backdrop-blur-md mx-4 rounded-2xl border border-white/5 mb-2">
+                  <CardHeader className="relative -mt-12 bg-background/50 backdrop-blur-md mx-6 rounded-2xl border border-white/5 mb-2">
                     <CardTitle className={`text-2xl font-headline transition-colors ${!isLocked && 'group-hover:text-accent'}`}>{module.name}</CardTitle>
                     <CardDescription className="line-clamp-2 text-base">{module.description || "Inicie seus estudos neste módulo."}</CardDescription>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="px-6 pb-6">
                     <div className="flex items-center justify-between pt-4">
                       <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.2em]">
                         {isLocked ? "Complete o anterior" : "Explorar Aulas"}

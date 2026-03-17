@@ -23,6 +23,12 @@
       "description": "Person focusing",
       "imageUrl": "https://picsum.photos/seed/focus1/800/600",
       "imageHint": "focus concentration"
+    },
+    {
+      "id": "module-sales",
+      "description": "Sales and direct messaging",
+      "imageUrl": "https://picsum.photos/seed/sales1/800/600",
+      "imageHint": "sales chat"
     }
   ]
 }
