@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useEffect } from "react"
@@ -85,6 +86,24 @@ export default function LessonPage() {
         </div>
       `
     }
+  } else if (id === "L3") {
+    displayLesson = {
+      id: "L3",
+      title: "Disciplina vence motivação",
+      moduleId: "1",
+      content: `
+        <h1>Disciplina vence motivação</h1>
+        <p className="text-xl leading-relaxed">Motivação acaba. Disciplina continua. Se você depender de motivação, você vai parar. Se você criar rotina, você cresce.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-primary/10 border border-primary/20">
+          <h2 className="text-primary flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            Regra de Ouro
+          </h2>
+          <p>A motivação é o que te faz começar, mas a disciplina é o que te mantém no caminho. Transforme suas ações em hábitos automáticos para alcançar o topo.</p>
+        </div>
+      `
+    }
   } else {
     displayLesson = {
       id: id as string,
@@ -133,7 +152,7 @@ export default function LessonPage() {
       <main className="container mx-auto px-4 py-12 max-w-4xl">
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-700">
           <div className="p-1 px-3 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-bold uppercase tracking-wider w-fit mb-6">
-            AULA {id === "L1" ? "1" : id === "L2" ? "2" : "3"}
+            AULA {id === "L1" ? "1" : id === "L2" ? "2" : id === "L3" ? "3" : "4"}
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold font-headline mb-8 leading-tight">
             {displayLesson.title}
