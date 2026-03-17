@@ -84,7 +84,7 @@ export default function ModulePage() {
       { id: "D2", title: "Não venda direto", duration: "18 min", order: 2 },
       { id: "D3", title: "Fechamento", duration: "20 min", order: 3 },
     ] : [
-      { id: "E1", title: "Plano de Ação Semanal", duration: "15 min", order: 1 },
+      { id: "E1", title: "Plano diário", duration: "15 min", order: 1 },
       { id: "E2", title: "Rotina de Produção Infalível", duration: "20 min", order: 2 },
     ]
   )

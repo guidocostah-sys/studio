@@ -77,7 +77,7 @@ export default function LessonPage() {
             <Sparkles className="w-5 h-5" />
             Ponto Chave
           </h2>
-          <p>O segredo do success no digital não é a técnica secreta, mas a sua capacidade de manter o foco e a execução constante mesmo quando os resultados imediatos não aparecem.</p>
+          <p>O segredo do sucesso no digital não é a técnica secreta, mas a sua capacidade de manter o foco e a execução constante mesmo quando os resultados imediatos não aparecem.</p>
         </div>
       `
     }
@@ -291,6 +291,28 @@ export default function LessonPage() {
             A Transição Ideal
           </h2>
           <p>O fechamento não deve ser agressivo. Quando você pede permissão para explicar como seu produto funciona ("Se fizer sentido pra você..."), você coloca o prospect no controle, o que reduz drasticamente a resistência e as objeções.</p>
+        </div>
+      `
+    }
+  } else if (id === "E1") {
+    displayLesson = {
+      id: "E1",
+      title: "Plano diário",
+      moduleId: "5",
+      content: `
+        <h1>Plano diário</h1>
+        <p className="text-xl leading-relaxed">A execução é o que separa quem tem resultados de quem apenas sonha. Siga este plano todos os dias sem falta.</p>
+        
+        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
+          <h2 className="text-accent flex items-center gap-2 mb-4">
+            <Sparkles className="w-5 h-5" />
+            Sua Rotina de Sucesso
+          </h2>
+          <ul className="space-y-4">
+            <li><strong>Postar 2 a 3 vídeos:</strong> Mantenha a máquina de atração de público sempre girando.</li>
+            <li><strong>Responder comentários:</strong> Gere engajamento e mostre que você é uma pessoa real e acessível.</li>
+            <li><strong>Chamar pessoas no direct:</strong> Proatividade é a chave. Não espere a venda bater na sua porta.</li>
+          </ul>
         </div>
       `
     }
