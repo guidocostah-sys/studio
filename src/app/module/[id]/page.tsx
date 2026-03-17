@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useRouter, useParams } from "next/navigation"
@@ -55,7 +54,7 @@ export default function ModulePage() {
     )
   }
 
-  const moduleName = moduleData?.name || (id === "1" ? "Mentalidade Digital" : id === "2" ? "Vídeos virais" : "Módulo Especial")
+  const moduleName = moduleData?.name || (id === "1" ? "Mentalidade Digital" : id === "2" ? "Vídeos Virais" : "Módulo Especial")
   
   // Custom lessons fallback based on the module ID
   const displayLessons = lessons && lessons.length > 0 ? lessons : (id === "1" || id === "Mentalidade" || id === "Mentalidade Digital" ? [
