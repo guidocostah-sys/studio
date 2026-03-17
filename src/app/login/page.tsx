@@ -12,8 +12,8 @@ import { useToast } from "@/hooks/use-toast"
 import { LogIn, Lock, Mail, Sparkles, UserPlus, Loader2, BookOpen } from "lucide-react"
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("guidocostah@gmail.com")
-  const [password, setPassword] = useState("guido.digital")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
   const [isSignUp, setIsSignUp] = useState(false)
   const router = useRouter()
@@ -75,7 +75,7 @@ export default function LoginPage() {
       
       <div className="w-full max-w-md animate-in fade-in slide-in-from-bottom-8 duration-1000 relative z-10">
         <div className="flex flex-col items-center mb-10 text-center">
-          <div className="w-20 h-20 bg-brand-gradient rounded-3xl flex items-center justify-center shadow-2xl shadow-primary/30 mb-6 rotate-3">
+          <div className="w-20 h-20 bg-brand-gradient rounded-lg flex items-center justify-center shadow-2xl shadow-primary/30 mb-6 rotate-3">
             <BookOpen className="w-10 h-10 text-white" />
           </div>
           <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white font-headline leading-tight">
@@ -102,7 +102,8 @@ export default function LoginPage() {
                   <Input
                     id="email"
                     type="email"
-                    placeholder="Seu melhor e-mail"
+                    placeholder="Digite seu email"
+                    autoComplete="off"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="pl-10 h-12 bg-background/40 border-white/10 rounded-xl focus:ring-accent"
@@ -117,7 +118,8 @@ export default function LoginPage() {
                   <Input
                     id="password"
                     type="password"
-                    placeholder="Sua senha secreta"
+                    placeholder="Digite sua senha"
+                    autoComplete="new-password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     className="pl-10 h-12 bg-background/40 border-white/10 rounded-xl focus:ring-accent"
