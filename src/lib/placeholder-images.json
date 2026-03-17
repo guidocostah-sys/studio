@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "module-intro",
+      "description": "Mindset introduction background",
+      "imageUrl": "https://picsum.photos/seed/mindset1/800/600",
+      "imageHint": "mindset brain"
+    },
+    {
+      "id": "module-digital",
+      "description": "Digital landscape",
+      "imageUrl": "https://picsum.photos/seed/digital1/800/600",
+      "imageHint": "digital technology"
+    },
+    {
+      "id": "module-focus",
+      "description": "Person focusing",
+      "imageUrl": "https://picsum.photos/seed/focus1/800/600",
+      "imageHint": "focus concentration"
+    }
+  ]
 }
