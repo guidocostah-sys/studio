@@ -54,17 +54,27 @@ export default function ModulePage() {
     )
   }
 
-  const moduleName = moduleData?.name || (id === "1" ? "Mentalidade Digital" : id === "2" ? "Vídeos Virais" : "Módulo Especial")
+  const moduleName = moduleData?.name || (
+    id === "1" ? "Mentalidade Digital" : 
+    id === "2" ? "Vídeos Virais" : 
+    id === "3" ? "Como Ganhar Dinheiro" : 
+    "Módulo Especial"
+  )
   
   // Custom lessons fallback based on the module ID
-  const displayLessons = lessons && lessons.length > 0 ? lessons : (id === "1" || id === "Mentalidade" || id === "Mentalidade Digital" ? [
-    { id: "L1", title: "O começo de tudo", duration: "10 min", order: 1 },
-    { id: "L2", title: "O que é Mentalidade Digital?", duration: "12 min", order: 2 },
-    { id: "L3", title: "A Economia da Atenção", duration: "20 min", order: 3 },
-  ] : [
-    { id: "V1", title: "A Anatomia de um Viral", duration: "15 min", order: 1 },
-    { id: "V2", title: "Ganchos que Prendem a Atenção", duration: "18 min", order: 2 },
-  ])
+  const displayLessons = lessons && lessons.length > 0 ? lessons : (
+    id === "1" ? [
+      { id: "L1", title: "O começo de tudo", duration: "10 min", order: 1 },
+      { id: "L2", title: "O que é Mentalidade Digital?", duration: "12 min", order: 2 },
+      { id: "L3", title: "A Economia da Atenção", duration: "20 min", order: 3 },
+    ] : id === "2" ? [
+      { id: "V1", title: "A Anatomia de um Viral", duration: "15 min", order: 1 },
+      { id: "V2", title: "Ganchos que Prendem a Atenção", duration: "18 min", order: 2 },
+    ] : [
+      { id: "M1", title: "Estratégias de Monetização", duration: "25 min", order: 1 },
+      { id: "M2", title: "Fechando suas Primeiras Vendas", duration: "30 min", order: 2 },
+    ]
+  )
 
   return (
     <div className="min-h-screen bg-background pb-12">
