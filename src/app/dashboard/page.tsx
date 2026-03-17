@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useRouter } from "next/navigation"
@@ -6,7 +7,7 @@ import { signOut } from "firebase/auth"
 import { collection, query, orderBy } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { LogOut, BookOpen, ChevronRight, User as UserIcon, Loader2 } from "lucide-react"
+import { LogOut, BookOpen, ChevronRight, User as UserIcon, Loader2, Sparkles } from "lucide-react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { useEffect } from "react"
@@ -56,7 +57,6 @@ export default function Dashboard() {
   const displayModules = modules && modules.length > 0 ? modules : [
     { id: "1", name: "Mentalidade", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
     { id: "2", name: "Vídeos virais", description: "A arte de criar conteúdos que se espalham sozinhos.", order: 2 },
-    { id: "3", name: "Estratégias Digitais", description: "Como navegar no ecossistema moderno.", order: 3 },
   ]
 
   return (
@@ -82,53 +82,74 @@ export default function Dashboard() {
       </header>
 
       <section className="container mx-auto px-4 py-12">
-        <div className="mb-10 animate-in fade-in slide-in-from-left-4 duration-700">
-          <h1 className="text-4xl font-bold font-headline mb-4">Bem-vindo, {userName}!</h1>
-          <p className="text-muted-foreground text-lg max-w-2xl">
-            Sua jornada de transformação digital começa aqui. Escolha um módulo abaixo para continuar seus estudos.
+        {/* TELA DE BOAS-VINDAS (IMPACTO) */}
+        <div className="mb-20 py-16 px-6 rounded-[2.5rem] bg-gradient-to-br from-primary/30 via-accent/5 to-background border border-white/5 animate-in fade-in zoom-in-95 duration-1000 text-center flex flex-col items-center shadow-2xl shadow-primary/10">
+          <div className="p-4 mb-8 rounded-3xl bg-accent/20 text-accent w-fit animate-bounce">
+            <Sparkles className="w-12 h-12" />
+          </div>
+          <h1 className="text-4xl md:text-7xl font-black font-headline mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-accent leading-tight">
+            Bem-vindo ao <br className="hidden md:block" /> Mentalidade Digital
+          </h1>
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mb-12 leading-relaxed">
+            Se você aplicar tudo aqui, sua primeira venda é questão de tempo.
           </p>
+          <Button 
+            size="lg" 
+            className="bg-accent text-accent-foreground hover:bg-accent/90 text-xl font-bold px-16 py-8 rounded-2xl shadow-2xl shadow-accent/20 group transition-all hover:scale-110 active:scale-95"
+            onClick={() => document.getElementById('modules-section')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            Começar agora
+            <ChevronRight className="w-6 h-6 ml-2 group-hover:translate-x-2 transition-transform" />
+          </Button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {displayModules.map((module, index) => {
-            const placeholder = PlaceHolderImages[index % PlaceHolderImages.length];
-            return (
-              <Card 
-                key={module.id} 
-                className="group border-white/5 glass-card overflow-hidden cursor-pointer hover:border-accent/30 transition-all duration-300 hover:shadow-2xl hover:shadow-accent/10 animate-in fade-in slide-in-from-bottom-4"
-                style={{ animationDelay: `${index * 100}ms` }}
-                onClick={() => router.push(`/module/${module.id}`)}
-              >
-                <div className="relative h-48 w-full overflow-hidden">
-                  <Image 
-                    src={placeholder.imageUrl} 
-                    alt={module.name}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                    data-ai-hint={placeholder.imageHint}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-60" />
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-full bg-accent/20 border border-accent/30 text-accent text-xs font-bold uppercase tracking-wider backdrop-blur-sm">
-                      Módulo {module.order}
-                    </span>
-                  </div>
-                </div>
-                <CardHeader>
-                  <CardTitle className="text-xl font-headline group-hover:text-accent transition-colors">{module.name}</CardTitle>
-                  <CardDescription className="line-clamp-2">{module.description || "Inicie seus estudos neste módulo."}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center justify-between pt-2">
-                    <span className="text-xs font-medium text-muted-foreground uppercase tracking-widest">Acessar conteúdo</span>
-                    <div className="p-2 rounded-full bg-accent/10 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-300">
-                      <ChevronRight className="w-4 h-4" />
+        <div id="modules-section" className="scroll-mt-24">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="w-2 h-8 bg-accent rounded-full" />
+            <h2 className="text-2xl font-bold font-headline">Sua Trilha de Conhecimento</h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {displayModules.map((module, index) => {
+              const placeholder = PlaceHolderImages[index % PlaceHolderImages.length];
+              return (
+                <Card 
+                  key={module.id} 
+                  className="group border-white/5 glass-card overflow-hidden cursor-pointer hover:border-accent/30 transition-all duration-500 hover:shadow-2xl hover:shadow-accent/10 animate-in fade-in slide-in-from-bottom-4"
+                  style={{ animationDelay: `${index * 150}ms` }}
+                  onClick={() => router.push(`/module/${module.id}`)}
+                >
+                  <div className="relative h-56 w-full overflow-hidden">
+                    <Image 
+                      src={placeholder.imageUrl} 
+                      alt={module.name}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      data-ai-hint={placeholder.imageHint}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80" />
+                    <div className="absolute top-4 left-4">
+                      <span className="px-4 py-1.5 rounded-full bg-accent/20 border border-accent/30 text-accent text-xs font-black uppercase tracking-widest backdrop-blur-md">
+                        Módulo {module.order}
+                      </span>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
-            )
-          })}
+                  <CardHeader className="relative -mt-8 bg-background/50 backdrop-blur-md mx-4 rounded-2xl border border-white/5 mb-2">
+                    <CardTitle className="text-2xl font-headline group-hover:text-accent transition-colors">{module.name}</CardTitle>
+                    <CardDescription className="line-clamp-2 text-base">{module.description || "Inicie seus estudos neste módulo."}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex items-center justify-between pt-4">
+                      <span className="text-xs font-bold text-muted-foreground uppercase tracking-[0.2em]">Explorar Aulas</span>
+                      <div className="p-3 rounded-xl bg-accent/10 group-hover:bg-accent group-hover:text-accent-foreground transition-all duration-500 transform group-hover:rotate-12">
+                        <ChevronRight className="w-5 h-5" />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              )
+            })}
+          </div>
         </div>
       </section>
     </div>
