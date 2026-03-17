@@ -1,20 +1,22 @@
+
 "use client"
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth, useUser } from "@/firebase"
-import { initiateEmailSignIn } from "@/firebase/non-blocking-login"
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
 import { useToast } from "@/hooks/use-toast"
-import { LogIn, Lock, Mail, Sparkles } from "lucide-react"
+import { LogIn, Lock, Mail, Sparkles, UserPlus } from "lucide-react"
 
 export default function LoginPage() {
   const [email, setEmail] = useState("guidocostah@gmail.com")
   const [password, setPassword] = useState("guido2008")
   const [loading, setLoading] = useState(false)
+  const [isSignUp, setIsSignUp] = useState(false)
   const router = useRouter()
   const { toast } = useToast()
   const auth = useAuth()
@@ -26,18 +28,40 @@ export default function LoginPage() {
     }
   }, [user, router])
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     try {
-      initiateEmailSignIn(auth, email, password)
-      // Note: Redirect is handled by the useEffect watching the 'user' state
+      if (isSignUp) {
+        await createUserWithEmailAndPassword(auth, email, password)
+        toast({
+          title: "Conta criada!",
+          description: "Bem-vindo à plataforma.",
+        })
+      } else {
+        await signInWithEmailAndPassword(auth, email, password)
+      }
+      // O redirecionamento é feito pelo useEffect ao detectar o 'user'
     } catch (error: any) {
       setLoading(false)
+      let message = "Ocorreu um erro ao processar sua solicitação."
+      
+      if (error.code === 'auth/user-not-found') {
+        message = "Usuário não encontrado. Verifique o e-mail ou crie uma conta."
+      } else if (error.code === 'auth/wrong-password') {
+        message = "Senha incorreta. Tente novamente."
+      } else if (error.code === 'auth/invalid-email') {
+        message = "O formato do e-mail é inválido."
+      } else if (error.code === 'auth/email-already-in-use') {
+        message = "Este e-mail já está sendo usado por outra conta."
+      } else if (error.code === 'auth/weak-password') {
+        message = "A senha deve ter pelo menos 6 caracteres."
+      }
+
       toast({
         variant: "destructive",
-        title: "Erro no login",
-        description: error.message || "Credenciais inválidas.",
+        title: isSignUp ? "Erro no cadastro" : "Erro no login",
+        description: message,
       })
     }
   }
@@ -55,10 +79,14 @@ export default function LoginPage() {
 
         <Card className="border-white/10 glass-card">
           <CardHeader>
-            <CardTitle className="text-xl font-headline">Acessar Conta</CardTitle>
-            <CardDescription>Insira seus dados para entrar na plataforma</CardDescription>
+            <CardTitle className="text-xl font-headline">
+              {isSignUp ? "Criar Nova Conta" : "Acessar Conta"}
+            </CardTitle>
+            <CardDescription>
+              {isSignUp ? "Preencha os campos para se registrar" : "Insira seus dados para entrar na plataforma"}
+            </CardDescription>
           </CardHeader>
-          <form onSubmit={handleLogin}>
+          <form onSubmit={handleAuth}>
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">E-mail</Label>
@@ -91,14 +119,25 @@ export default function LoginPage() {
                 </div>
               </div>
             </CardContent>
-            <CardFooter>
+            <CardFooter className="flex flex-col gap-4">
               <Button type="submit" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold" disabled={loading}>
                 {loading ? (
                   <div className="w-5 h-5 border-2 border-accent-foreground border-t-transparent rounded-full animate-spin mr-2" />
+                ) : isSignUp ? (
+                  <UserPlus className="w-4 h-4 mr-2" />
                 ) : (
                   <LogIn className="w-4 h-4 mr-2" />
                 )}
-                Entrar na Plataforma
+                {isSignUp ? "Registrar Agora" : "Entrar na Plataforma"}
+              </Button>
+              
+              <Button 
+                type="button" 
+                variant="ghost" 
+                className="w-full text-muted-foreground hover:text-white"
+                onClick={() => setIsSignUp(!isSignUp)}
+              >
+                {isSignUp ? "Já tem uma conta? Faça login" : "Não tem uma conta? Cadastre-se"}
               </Button>
             </CardFooter>
           </form>
