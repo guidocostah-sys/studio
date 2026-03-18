@@ -6,7 +6,7 @@ import { useRouter, useParams } from "next/navigation"
 import { useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase"
 import { doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, Sparkles, BookOpen, Loader2, Repeat, Layout, CheckCircle, Smartphone, User, Target, Zap } from "lucide-react"
+import { ChevronLeft, Sparkles, BookOpen, Loader2, Target, Zap } from "lucide-react"
 import { AIChatDrawer } from "@/components/ai-assistant"
 import { WhatsappButton } from "@/components/whatsapp-button"
 
@@ -232,20 +232,41 @@ export default function LessonPage() {
       title: "🧠 Produtos Lucrativos",
       moduleId: "7",
       content: `
-        <h2>🧠 20 Ideias de Produtos para Vender</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-8">
+        <h2>🧠 Produtos Lucrativos</h2>
+        <p className="text-white font-bold mb-6">Você pode criar esses produtos:</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-3 mt-4">
           {[
-            "Primeira venda", "Crescer no Instagram", "Vídeos virais", "Mentalidade",
-            "Sair do zero", "Vender sem aparecer", "Renda extra", "TikTok pra vender",
-            "Criar produto digital", "Afiliado", "Conteúdo viral", "Ganhar seguidores",
-            "WhatsApp vendas", "Funil simples", "Parar de procrastinar", "Disciplina",
-            "Ganhar dinheiro no celular", "Editar vídeos", "Criar perfil do zero", "Vendas todos os dias"
+            "Como fazer a primeira venda", 
+            "Como crescer no Instagram", 
+            "Como criar vídeos virais", 
+            "Mentalidade para ganhar dinheiro",
+            "Como sair do zero no digital", 
+            "Como vender sem aparecer", 
+            "Como criar renda extra", 
+            "Como usar o TikTok pra vender",
+            "Como criar um produto digital", 
+            "Como vender como afiliado", 
+            "Como fazer conteúdo viral", 
+            "Como ganhar seguidores",
+            "Como usar WhatsApp pra vender", 
+            "Como montar funil simples", 
+            "Como parar de procrastinar", 
+            "Como criar disciplina",
+            "Como fazer dinheiro com celular", 
+            "Como editar vídeos simples", 
+            "Como criar perfil do zero", 
+            "Como ganhar dinheiro todos os dias"
           ].map((item, idx) => (
-            <div key={idx} className="p-3 bg-white/5 border border-white/10 rounded-lg text-sm flex items-center gap-2">
-              <span className="text-accent font-bold">#{idx + 1}</span>
-              {item}
+            <div key={idx} className="p-4 bg-white/5 border border-white/10 rounded-xl text-sm flex items-center gap-3 hover:border-accent/40 transition-colors group">
+              <span className="w-8 h-8 rounded-lg bg-accent/20 text-accent flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-accent group-hover:text-background transition-all">
+                {idx + 1}
+              </span>
+              <span className="font-medium">{item}</span>
             </div>
           ))}
+        </div>
+        <div className="mt-8 p-4 bg-accent/10 border border-accent/20 rounded-xl text-center font-bold text-accent italic">
+          Contínua...
         </div>
       `
     }
