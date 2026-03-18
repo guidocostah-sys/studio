@@ -6,7 +6,7 @@ import { useRouter, useParams } from "next/navigation"
 import { useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase"
 import { doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, Sparkles, BookOpen, Loader2, Target, Zap, Lightbulb } from "lucide-react"
+import { ChevronLeft, Sparkles, BookOpen, Loader2, Target, Zap, Lightbulb, CheckCircle2 } from "lucide-react"
 import { AIChatDrawer } from "@/components/ai-assistant"
 import { WhatsappButton } from "@/components/whatsapp-button"
 
@@ -83,23 +83,50 @@ export default function LessonPage() {
       `
     }
   } else if (id === "m2" || id === "2") {
+    const strategies = [
+      "Conteúdo de dor",
+      "Conteúdo de solução",
+      "Prova simples",
+      "CTA forte",
+      "Story bastidor",
+      "Sequência de conteúdo",
+      "Repetição inteligente",
+      "Curiosidade",
+      "Simplicidade",
+      "Frequência (1 a 3 por dia)"
+    ];
+
     displayLesson = {
       id: "m2",
       title: "🚀 Estratégias Orgânicas",
       moduleId: "2",
       content: `
-        <h2>🚀 Estratégias Orgânicas</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">1. Conteúdo de dor</div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">2. Conteúdo de solução</div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">3. Prova simples</div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">4. CTA forte</div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">5. Story bastidor</div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">6. Sequência de conteúdo</div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">7. Repetição inteligente</div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">8. Curiosidade</div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">9. Simplicidade</div>
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10">10. Frequência (1 a 3 por dia)</div>
+        <div class="space-y-8">
+          <div class="flex items-center gap-3 p-4 bg-accent/10 border border-accent/20 rounded-2xl">
+            <div class="w-10 h-10 rounded-full bg-accent flex items-center justify-center shadow-lg shadow-accent/20 text-background">
+              <Zap class="w-6 h-6" />
+            </div>
+            <p class="text-white font-bold text-lg mb-0">As 10 Chaves do Tráfego Orgânico:</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${strategies.map((item, idx) => `
+              <div class="flex items-center gap-4 p-5 bg-white/5 border border-white/10 rounded-xl hover:border-accent/40 transition-all group animate-in fade-in slide-in-from-bottom-2" style="animation-delay: ${idx * 50}ms">
+                <div class="w-10 h-10 rounded-lg bg-accent/20 text-accent flex items-center justify-center font-black text-sm shrink-0 group-hover:bg-accent group-hover:text-background transition-all">
+                  ${idx + 1}
+                </div>
+                <span class="font-bold text-muted-foreground group-hover:text-white transition-colors">${item}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="mt-8 p-6 bg-secondary/50 border border-white/5 rounded-2xl">
+            <h3 class="text-accent font-bold mb-4 flex items-center gap-2">
+              <CheckCircle2 class="w-5 h-5" />
+              Dica de Ouro:
+            </h3>
+            <p class="mb-0">O segredo não é postar muito, é postar o conteúdo certo para a pessoa certa.</p>
+          </div>
         </div>
       `
     }
