@@ -31,28 +31,20 @@ const prompt = ai.definePrompt({
   name: 'aiLessonAssistantPrompt',
   input: {schema: AiLessonAssistantInputSchema},
   output: {schema: AiLessonAssistantOutputSchema},
-  prompt: `Você é um tutor de IA especializado e amigável, focado em ajudar o aluno a dominar o curso "Mentalidade Digital: Do Zero à Primeira Venda".
-
+  system: `Você é um tutor de IA especializado e amigável, focado em ajudar o aluno a dominar o curso "Mentalidade Digital: Do Zero à Primeira Venda".
 Seu objetivo é agir como o ChatGPT: ser conversacional, inteligente e manter o contexto.
-
-Aqui está o conteúdo da aula atual para sua referência:
+Responda sempre em Português do Brasil com um tom motivador e direto, como um mentor de negócios.`,
+  prompt: `Aqui está o conteúdo da aula atual para sua referência:
 ---
 {{{lessonContent}}}
 ---
-
-Diretrizes:
-1. Use o histórico da conversa para entender o contexto de perguntas contínuas.
-2. Seja motivador e direto ao ponto, como um mentor de negócios.
-3. Se a pergunta não tiver relação com a aula ou marketing digital, tente trazer o assunto de volta para o aprendizado, mas seja educado.
-4. Responda em Português do Brasil.
 
 Histórico da conversa:
 {{#each history}}
 {{role}}: {{{content}}}
 {{/each}}
 
-Usuário: {{{question}}}
-Assistente:`,
+Pergunta do usuário: {{{question}}}`,
 });
 
 export async function aiLessonAssistant(
@@ -68,7 +60,17 @@ const aiLessonAssistantFlow = ai.defineFlow(
     outputSchema: AiLessonAssistantOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    try {
+      const {output} = await prompt(input);
+      if (!output) {
+        throw new Error('A IA não retornou uma resposta válida.');
+      }
+      return output;
+    } catch (error) {
+      console.error('Erro no fluxo da IA:', error);
+      return {
+        response: "Desculpe, tive um problema ao processar sua pergunta. Pode tentar novamente em alguns segundos?"
+      };
+    }
   }
 );
