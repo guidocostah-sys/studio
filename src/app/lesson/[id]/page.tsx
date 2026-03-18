@@ -6,7 +6,7 @@ import { useRouter, useParams } from "next/navigation"
 import { useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase"
 import { doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, Sparkles, BookOpen, Loader2, Repeat, Layout, CheckCircle } from "lucide-react"
+import { ChevronLeft, Sparkles, BookOpen, Loader2, Repeat, Layout, CheckCircle, Smartphone, User, Target, Zap } from "lucide-react"
 import { AIChatDrawer } from "@/components/ai-assistant"
 import { WhatsappButton } from "@/components/whatsapp-button"
 
@@ -29,14 +29,10 @@ export default function LessonPage() {
     }
   }, [user, isUserLoading, router])
 
-  // Map lesson prefixes to module IDs for the demo
+  // Map lesson prefixes to module IDs
   const getModuleId = (lessonId: string) => {
-    if (lessonId.startsWith('L')) return '1';
-    if (lessonId.startsWith('V')) return '2';
-    if (lessonId.startsWith('M')) return '3';
-    if (lessonId.startsWith('D')) return '4';
-    if (lessonId.startsWith('E')) return '5';
-    return '1';
+    const numericId = lessonId.replace(/\D/g, '');
+    return numericId || '1';
   }
 
   const currentModuleId = getModuleId(id as string);
@@ -58,315 +54,198 @@ export default function LessonPage() {
 
   if (!user) return null
 
-  // Enhanced fallback logic for demonstration
+  // Enhanced fallback logic for demonstration based on the provided abrir(modulo) logic
   let displayLesson: LessonData;
 
   if (lesson) {
     displayLesson = lesson;
-  } else if (id === "L1") {
+  } else if (id === "m1" || id === "1") {
     displayLesson = {
-      id: "L1",
-      title: "O começo de tudo",
+      id: "m1",
+      title: "📚 Fundamentos",
       moduleId: "1",
       content: `
-        <h1>O começo de tudo</h1>
-        <p className="text-xl leading-relaxed">A maioria das pessoas não falha por falta de oportunidade, mas por falta de consistência. Ganhar dinheiro na internet não é difícil. Difícil é fazer o que precisa ser feito todos os dias.</p>
+        <h2>📚 Fundamentos</h2>
+        <p>Você não vende produto, vende transformação.</p>
+        <p>Sem conteúdo = sem vendas</p>
+        <p>Consistência vence talento</p>
         
         <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
           <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            Ponto Chave
-          </h2>
-          <p>O segredo do sucesso no digital não é a técnica secreta, mas a sua capacidade de manter o foco e a execução constante mesmo quando os resultados imediatos não aparecem.</p>
-        </div>
-      `
-    }
-  } else if (id === "L2") {
-    displayLesson = {
-      id: "L2",
-      title: "O erro da maioria",
-      moduleId: "1",
-      content: `
-        <h1>O erro da maioria</h1>
-        <p className="text-xl leading-relaxed">As pessoas começam animadas, param em poucos dias e desistem antes de ter resultado. Resultado vem depois da repetição.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-destructive/5 border border-destructive/10">
-          <h2 className="text-destructive flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            Atenção
-          </h2>
-          <p>A empolgação inicial é passageira. O que constrói impérios digitais é a disciplina de repetir o básico bem feito, mesmo nos dias em que você não está motivado.</p>
-        </div>
-      `
-    }
-  } else if (id === "L3") {
-    displayLesson = {
-      id: "L3",
-      title: "Disciplina vence motivação",
-      moduleId: "1",
-      content: `
-        <h1>Disciplina vence motivação</h1>
-        <p className="text-xl leading-relaxed">Motivação acaba. Disciplina continua. Se você depender de motivação, você vai parar. Se você criar rotina, você cresce.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-primary/10 border border-primary/20">
-          <h2 className="text-primary flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            Regra de Ouro
-          </h2>
-          <p>A motivação é o que te faz começar, mas a disciplina é o que te mantém no caminho. Transforme suas ações em hábitos automáticos para alcançar o topo.</p>
-        </div>
-      `
-    }
-  } else if (id === "V1") {
-    displayLesson = {
-      id: "V1",
-      title: "O segredo dos vídeos virais",
-      moduleId: "2",
-      content: `
-        <h1>O segredo dos vídeos virais</h1>
-        <p className="text-xl leading-relaxed">Todo vídeo viral tem 3 coisas: um começo forte, retenção e uma mensagem simples.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            Os 3 Pilares
+            <Target className="w-5 h-5" />
+            Base para o Sucesso:
           </h2>
           <ul>
-            <li><strong>Começo Forte (Hook):</strong> Você tem 3 segundos para parar o scroll.</li>
-            <li><strong>Retenção:</strong> Entregue o que prometeu de forma dinâmica.</li>
-            <li><strong>Mensagem Simples:</strong> Não tente falar de tudo. Foque em uma única ideia clara.</li>
+            <li>• Escolha um nicho</li>
+            <li>• Defina um público</li>
+            <li>• Tenha uma promessa clara</li>
           </ul>
         </div>
       `
     }
-  } else if (id === "V2") {
+  } else if (id === "m2" || id === "2") {
     displayLesson = {
-      id: "V2",
-      title: "Estrutura do vídeo",
+      id: "m2",
+      title: "🚀 Estratégias Orgânicas",
       moduleId: "2",
       content: `
-        <h1>Estrutura do vídeo</h1>
-        <p className="text-xl leading-relaxed">Use sempre: 1. Gancho nos primeiros 3 segundos. 2. Desenvolvimento. 3. Frase forte no final.</p>
-        
-        <div className="mt-8 space-y-4">
-          <div className="p-5 rounded-xl bg-white/5 border border-white/10">
-            <h3 className="text-accent font-bold mb-2">1. Gancho (0-3s)</h3>
-            <p className="text-sm">Prenda a atenção imediatamente com uma pergunta, um resultado ou algo visual impactante.</p>
-          </div>
-          <div className="p-5 rounded-xl bg-white/5 border border-white/10">
-            <h3 className="text-accent font-bold mb-2">2. Desenvolvimento</h3>
-            <p className="text-sm">Entregue o valor de forma rápida. Sem enrolação. O espectador quer a solução prometida no gancho.</p>
-          </div>
-          <div className="p-5 rounded-xl bg-white/5 border border-white/10">
-            <h3 className="text-accent font-bold mb-2">3. Frase Forte (CTA)</h3>
-            <p className="text-sm">Termine com autoridade e chame para uma ação clara (curtir, comentar ou seguir).</p>
-          </div>
+        <h2>🚀 Estratégias Orgânicas</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">1. Conteúdo de dor</div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">2. Conteúdo de solução</div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">3. Prova simples</div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">4. CTA forte</div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">5. Story bastidor</div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">6. Sequência de conteúdo</div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">7. Repetição inteligente</div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">8. Curiosidade</div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">9. Simplicidade</div>
+          <div className="p-4 rounded-xl bg-white/5 border border-white/10">10. Frequência (1 a 3 por dia)</div>
         </div>
       `
     }
-  } else if (id === "V3") {
+  } else if (id === "m3" || id === "3") {
     displayLesson = {
-      id: "V3",
-      title: "Frequência",
-      moduleId: "2",
-      content: `
-        <h1>Frequência</h1>
-        <p className="text-xl leading-relaxed">Quem cresce posta todos os dias. Quem posta mais, aprende mais rápido.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/10 border border-accent/20">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Repeat className="w-5 h-5" />
-            Lei da Postagem
-          </h2>
-          <p>No digital, a quantidade precede a qualidade no início. Quanto mais você posta, mais dados você tem, e mais rápido você entende o que seu público gosta. Não espere a perfeição para postar.</p>
-        </div>
-      `
-    }
-  } else if (id === "M1") {
-    displayLesson = {
-      id: "M1",
-      title: "Como funciona",
+      id: "m3",
+      title: "📲 Criar Conta (Kiwify / Cakto)",
       moduleId: "3",
       content: `
-        <h1>Como funciona</h1>
-        <p className="text-xl leading-relaxed">Você cria conteúdo, atrai pessoas e converte em vendas.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            O Ciclo de Vendas
-          </h2>
-          <p>O processo é simples: Atrair -> Engajar -> Converter. Cada peça de conteúdo que você cria deve servir a um desses propósitos para garantir que sua audiência se transforme em clientes.</p>
-        </div>
+        <h2>📲 Configuração de Plataforma</h2>
+        <p>Siga estes passos para ter seu checkout pronto:</p>
+        <ul className="space-y-4 mt-6">
+          <li className="flex gap-4 items-start">
+            <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0 text-xs font-bold text-background">1</div>
+            <p>Criar conta na Kiwify ou Cakto</p>
+          </li>
+          <li className="flex gap-4 items-start">
+            <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0 text-xs font-bold text-background">2</div>
+            <p>Colocar email e senha</p>
+          </li>
+          <li className="flex gap-4 items-start">
+            <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0 text-xs font-bold text-background">3</div>
+            <p>Confirmar email</p>
+          </li>
+          <li className="flex gap-4 items-start">
+            <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0 text-xs font-bold text-background">4</div>
+            <p>Completar dados (nome e CPF)</p>
+          </li>
+          <li className="flex gap-4 items-start">
+            <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0 text-xs font-bold text-background">5</div>
+            <p>Ir em produtos</p>
+          </li>
+          <li className="flex gap-4 items-start">
+            <div className="w-6 h-6 rounded-full bg-accent flex items-center justify-center shrink-0 text-xs font-bold text-background">6</div>
+            <p>Criar produto</p>
+          </li>
+        </ul>
       `
     }
-  } else if (id === "M2") {
+  } else if (id === "m4" || id === "4") {
     displayLesson = {
-      id: "M2",
-      title: "Seu produto",
-      moduleId: "3",
-      content: `
-        <h1>Seu produto</h1>
-        <p className="text-xl leading-relaxed">Você precisa de um produto simples: ebook, curso ou mentoria.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/10 border border-accent/20">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Layout className="w-5 h-5" />
-            Formatos Recomendados
-          </h2>
-          <ul className="space-y-4">
-            <li><strong>E-book:</strong> Ideal para quem quer começar com baixo custo e entregar um guia prático rápido.</li>
-            <li><strong>Curso:</strong> Ótimo para quem já tem uma metodologia validada e quer escalar seu tempo.</li>
-            <li><strong>Mentoria:</strong> O ticket mais alto. Envolve acompanhamento próximo e entrega um resultado acelerado.</li>
-          </ul>
-        </div>
-      `
-    }
-  } else if (id === "M3") {
-    displayLesson = {
-      id: "M3",
-      title: "Primeira venda",
-      moduleId: "3",
-      content: `
-        <h1>Primeira venda</h1>
-        <p className="text-xl leading-relaxed">Sua primeira venda vem quando você posta todos os dias, chama no direct e responde rápido.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            O Caminho da Venda
-          </h2>
-          <p>A constância gera confiança. O direct gera relacionamento. A velocidade na resposta gera a conversão. Não negligencie nenhum desses passos.</p>
-        </div>
-      `
-    }
-  } else if (id === "D1") {
-    displayLesson = {
-      id: "D1",
-      title: "Como iniciar conversa",
+      id: "m4",
+      title: "💰 Criar Produto",
       moduleId: "4",
       content: `
-        <h1>Como iniciar conversa</h1>
-        <p className="text-xl leading-relaxed">Mensagem simples: Vi que você curtiu meu vídeo. Posso te mostrar como começar?</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            Abordagem Estratégica
-          </h2>
-          <p>Não tente vender logo de cara. O objetivo da primeira mensagem é abrir um canal de diálogo. Foque em criar uma conexão genuína baseada no interesse que a pessoa já demonstrou no seu conteúdo.</p>
+        <h2>💰 Criar Produto Digital</h2>
+        <div className="space-y-6 mt-8">
+          <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
+            <h3 className="text-accent font-bold mb-2">Checklist de Criação:</h3>
+            <ul className="space-y-2">
+              <li>• Nome do produto atrativo</li>
+              <li>• Descrição simples e direta</li>
+              <li>• Preço sugerido: <strong>R$19 a R$29</strong></li>
+              <li>• Subir conteúdo (PDF ou Aulas)</li>
+              <li>• Gerar link de venda</li>
+            </ul>
+          </div>
         </div>
       `
     }
-  } else if (id === "D2") {
+  } else if (id === "m5" || id === "5") {
     displayLesson = {
-      id: "D2",
-      title: "Não venda direto",
-      moduleId: "4",
-      content: `
-        <h1>Não venda direto</h1>
-        <p className="text-xl leading-relaxed">Primeiro converse, depois entenda a pessoa e só então ofereça.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/10 border border-accent/20">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            A Regra de Ouro das Vendas
-          </h2>
-          <p>Vender é sobre resolver problemas. Se você oferece algo antes de entender se a pessoa realmente precisa, você é um vendedor chato. Se você entende o problema e oferece a solução, você é um consultor que ajuda.</p>
-        </div>
-      `
-    }
-  } else if (id === "D3") {
-    displayLesson = {
-      id: "D3",
-      title: "Fechamento",
-      moduleId: "4",
-      content: `
-        <h1>Fechamento</h1>
-        <p className="text-xl leading-relaxed">Se fizer sentido pra você, posso te explicar como funciona.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            A Transição Ideal
-          </h2>
-          <p>O fechamento não deve ser agressivo. Quando você pede permissão para explicar como seu produto funciona ("Se fizer sentido pra você..."), você coloca o prospect no controle, o que reduz drasticamente a resistência e as objeções.</p>
-        </div>
-      `
-    }
-  } else if (id === "E1") {
-    displayLesson = {
-      id: "E1",
-      title: "Plano diário",
+      id: "m5",
+      title: "📈 Como Escalar",
       moduleId: "5",
       content: `
-        <h1>Plano diário</h1>
-        <p className="text-xl leading-relaxed">A execução é o que separa quem tem resultados de quem apenas sonha. Siga este plano todos os dias sem falta.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            Sua Rotina de Sucesso
-          </h2>
-          <ul className="space-y-4">
-            <li><strong>Postar 2 a 3 vídeos:</strong> Mantenha a máquina de atração de público sempre girando.</li>
-            <li><strong>Responder comentários:</strong> Gere engajamento e mostre que você é uma pessoa real e acessível.</li>
-            <li><strong>Chamar pessoas no direct:</strong> Proatividade é a chave. Não espere a venda bater na sua porta.</li>
-          </ul>
+        <h2>📈 Como Escalar suas Vendas</h2>
+        <p>Depois das primeiras vendas, é hora de acelerar:</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+          <div className="p-4 rounded-xl bg-accent/10 border border-accent/20 flex items-center gap-3">
+            <Zap className="w-5 h-5 text-accent" />
+            <span>Melhorar conteúdo</span>
+          </div>
+          <div className="p-4 rounded-xl bg-accent/10 border border-accent/20 flex items-center gap-3">
+            <Zap className="w-5 h-5 text-accent" />
+            <span>Postar mais vídeos</span>
+          </div>
+          <div className="p-4 rounded-xl bg-accent/10 border border-accent/20 flex items-center gap-3">
+            <Zap className="w-5 h-5 text-accent" />
+            <span>Testar novos ganchos</span>
+          </div>
+          <div className="p-4 rounded-xl bg-accent/10 border border-accent/20 flex items-center gap-3">
+            <Zap className="w-5 h-5 text-accent" />
+            <span>Criar stories diários</span>
+          </div>
+          <div className="p-4 rounded-xl bg-accent/10 border border-accent/20 flex items-center gap-3">
+            <Zap className="w-5 h-5 text-accent" />
+            <span>Responder directs rápido</span>
+          </div>
+          <div className="p-4 rounded-xl bg-accent/10 border border-accent/20 flex items-center gap-3">
+            <Zap className="w-5 h-5 text-accent" />
+            <span>Criar grupos de suporte</span>
+          </div>
         </div>
       `
     }
-  } else if (id === "E2") {
+  } else if (id === "m6" || id === "6") {
     displayLesson = {
-      id: "E2",
-      title: "Consistência",
-      moduleId: "5",
+      id: "m6",
+      title: "🎭 Perfis: Dark vs Rosto",
+      moduleId: "6",
       content: `
-        <h1>Consistência</h1>
-        <p className="text-xl leading-relaxed">Você não precisa ser the best. Você precisa ser o que não para.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/10 border border-accent/20">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <CheckCircle className="w-5 h-5" />
-            O Diferencial Real
-          </h2>
-          <p>No mercado digital, a genialidade é superestimada, enquanto a persistência é subestimada. Quem vence não é quem faz o melhor vídeo uma única vez, mas quem continua postando e melhorando 1% a cada dia, sem desistir diante dos primeiros obstáculos.</p>
+        <h2>🎭 Escolha seu Estilo de Perfil</h2>
+        <div className="space-y-8 mt-8">
+          <div className="p-6 rounded-2xl bg-secondary/50 border border-white/5">
+            <h3 className="font-bold text-xl mb-4 text-white">Perfil Dark (Sem aparecer)</h3>
+            <ul className="text-muted-foreground space-y-2">
+              <li>• Não precisa mostrar o rosto</li>
+              <li>• Usa frases, vídeos e imagens</li>
+              <li>• Foco total em curiosidade</li>
+            </ul>
+          </div>
+          <div className="p-6 rounded-2xl bg-accent/5 border border-accent/10">
+            <h3 className="font-bold text-xl mb-4 text-accent">Perfil com Rosto</h3>
+            <ul className="text-muted-foreground space-y-2">
+              <li>• Gera muito mais confiança</li>
+              <li>• Taxa de conversão em vendas maior</li>
+            </ul>
+          </div>
+          <div className="bg-brand-gradient p-4 rounded-xl text-center font-bold">
+            💡 Dica: Comece no Dark e depois apareça para escalar!
+          </div>
         </div>
       `
     }
-  } else if (id === "E3") {
+  } else if (id === "m7" || id === "7") {
     displayLesson = {
-      id: "E3",
-      title: "Resultado",
-      moduleId: "5",
+      id: "m7",
+      title: "🧠 Produtos Lucrativos",
+      moduleId: "7",
       content: `
-        <h1>Resultado</h1>
-        <p className="text-xl leading-relaxed">Se você fizer isso por 30 dias, você aprende, melhora e vende.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            O Impacto do Tempo
-          </h2>
-          <p>O resultado no digital é uma curva exponencial. Nos primeiros dias, parece que nada acontece. Nos primeiros 30 dias, você ganha a base e a experiência necessária. A partir daí, o que foi plantado começa a ser colhido em forma de autoridade e vendas recorrentes.</p>
-        </div>
-      `
-    }
-  } else if (id === "E4") {
-    displayLesson = {
-      id: "E4",
-      title: "Suporte",
-      moduleId: "5",
-      content: `
-        <h1>Suporte</h1>
-        <p className="text-xl leading-relaxed">Se precisar de ajuda, me chama no WhatsApp. Siga @guido.costah para mais conteúdo.</p>
-        
-        <div className="mt-8 p-6 rounded-2xl bg-accent/5 border border-accent/10">
-          <h2 className="text-accent flex items-center gap-2 mb-4">
-            <Sparkles className="w-5 h-5" />
-            Comunidade e Ajuda
-          </h2>
-          <p>Não caminhe sozinho. O suporte via WhatsApp está disponível para tirar suas dúvidas técnicas e estratégicas. Além disso, acompanhe as atualizações diárias no Instagram @guido.costah para manter sua mentalidade afiada.</p>
+        <h2>🧠 20 Ideias de Produtos para Vender</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-8">
+          {[
+            "Primeira venda", "Crescer no Instagram", "Vídeos virais", "Mentalidade",
+            "Sair do zero", "Vender sem aparecer", "Renda extra", "TikTok pra vender",
+            "Criar produto digital", "Afiliado", "Conteúdo viral", "Ganhar seguidores",
+            "WhatsApp vendas", "Funil simples", "Parar de procrastinar", "Disciplina",
+            "Ganhar dinheiro no celular", "Editar vídeos", "Criar perfil do zero", "Vendas todos os dias"
+          ].map((item, idx) => (
+            <div key={idx} className="p-3 bg-white/5 border border-white/10 rounded-lg text-sm flex items-center gap-2">
+              <span className="text-accent font-bold">#{idx + 1}</span>
+              {item}
+            </div>
+          ))}
         </div>
       `
     }
@@ -392,8 +271,7 @@ export default function LessonPage() {
             className="text-muted-foreground hover:text-white"
           >
             <ChevronLeft className="w-4 h-4 mr-2" />
-            <span className="hidden sm:inline">Voltar para o Módulo</span>
-            <span className="sm:hidden">Voltar</span>
+            <span className="hidden sm:inline">Voltar</span>
           </Button>
           <div className="flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-accent" />
@@ -409,9 +287,6 @@ export default function LessonPage() {
 
       <main className="container mx-auto px-4 py-12 max-w-4xl">
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-700">
-          <div className="p-1 px-3 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-bold uppercase tracking-wider w-fit mb-6">
-            AULA {displayLesson.id.replace(/\D/g, '') || "1"}
-          </div>
           <h1 className="text-4xl sm:text-5xl font-bold font-headline mb-8 leading-tight">
             {displayLesson.title}
           </h1>
@@ -423,8 +298,8 @@ export default function LessonPage() {
 
           <div className="mt-16 pt-12 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="text-center sm:text-left">
-              <h3 className="text-xl font-bold font-headline mb-1">Ficou com alguma dúvida?</h3>
-              <p className="text-muted-foreground">Fale diretamente com um de nossos instrutores no WhatsApp.</p>
+              <h3 className="text-xl font-bold font-headline mb-1">Dúvidas?</h3>
+              <p className="text-muted-foreground">Fale com o suporte no WhatsApp.</p>
             </div>
             <WhatsappButton />
           </div>

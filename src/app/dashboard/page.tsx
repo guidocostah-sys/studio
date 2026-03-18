@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useRouter } from "next/navigation"
@@ -57,14 +58,16 @@ export default function Dashboard() {
   const userName = user?.email?.split("@")[0] || "Estudante"
 
   const displayModules = modules && modules.length > 0 ? modules : [
-    { id: "1", name: "Mentalidade Digital", description: "Fundamentos para uma carreira digital de impacto.", order: 1 },
-    { id: "2", name: "Vídeos Virais", description: "A arte de criar conteúdos que se espalham sozinhos.", order: 2 },
-    { id: "3", name: "Como Ganhar Dinheiro", description: "Estratégias práticas para monetizar seu conhecimento digital.", order: 3 },
-    { id: "4", name: "Vendas no Direct", description: "Domine a arte de converter seguidores em clientes via chat.", order: 4 },
-    { id: "5", name: "Execução", description: "Hora de colocar a mão na massa e fazer acontecer.", order: 5 },
+    { id: "1", name: "📚 Fundamentos", description: "Venda transformação, não apenas um produto.", order: 1 },
+    { id: "2", name: "🚀 Estratégias Orgânicas", description: "O segredo para vender sem gastar em anúncios.", order: 2 },
+    { id: "3", name: "📲 Criar Conta (Kiwify/Cakto)", description: "Passo a passo para configurar sua plataforma.", order: 3 },
+    { id: "4", name: "💰 Criar Produto", description: "Como configurar seu produto digital do zero.", order: 4 },
+    { id: "5", name: "📈 Como Escalar", description: "Aumente suas vendas e alcance o próximo nível.", order: 5 },
+    { id: "6", name: "🎭 Perfis Dark vs Rosto", description: "Escolha a melhor estratégia de exposição.", order: 6 },
+    { id: "7", name: "🧠 Ideias de Produtos", description: "20 nichos lucrativos para você começar.", order: 7 },
   ]
 
-  const progressPercentage = 20;
+  const progressPercentage = 15;
 
   return (
     <div className="min-h-screen bg-background pb-12">
@@ -95,17 +98,17 @@ export default function Dashboard() {
             <Trophy className="w-12 h-12" />
           </div>
           <h1 className="text-4xl md:text-7xl font-black font-headline mb-6 leading-tight relative z-10 drop-shadow-sm">
-            Sua primeira venda <br className="hidden md:block" /> é o nosso objetivo
+            Mentalidade Digital <br className="hidden md:block" /> Do Zero à Venda
           </h1>
           <p className="text-xl md:text-2xl opacity-90 max-w-2xl mb-12 leading-relaxed font-medium relative z-10">
-            Aplique o que aprender aqui e veja os resultados aparecerem.
+            Aprenda a criar seu império digital com as estratégias que realmente funcionam.
           </p>
           <Button 
             size="lg" 
             className="bg-background text-primary hover:bg-background/90 text-xl font-bold px-16 py-8 rounded-xl shadow-2xl group transition-all hover:scale-105 active:scale-95 relative z-10"
             onClick={() => document.getElementById('modules-section')?.scrollIntoView({ behavior: 'smooth' })}
           >
-            Acessar Aulas
+            Iniciar Treinamento
             <ChevronRight className="w-6 h-6 ml-2 group-hover:translate-x-2 transition-transform" />
           </Button>
         </div>
@@ -116,9 +119,9 @@ export default function Dashboard() {
               <div>
                 <h2 className="text-2xl font-bold font-headline mb-1 flex items-center gap-2">
                   <Sparkles className="w-6 h-6 text-accent" />
-                  Progresso na Trilha
+                  Seu Progresso
                 </h2>
-                <p className="text-muted-foreground">O sucesso exige consistência.</p>
+                <p className="text-muted-foreground">Continue focado no seu objetivo.</p>
               </div>
               <div className="text-right">
                 <span className="text-5xl font-black text-accent">{progressPercentage}%</span>
@@ -132,7 +135,7 @@ export default function Dashboard() {
         <div id="modules-section" className="scroll-mt-24">
           <div className="flex items-center gap-3 mb-10">
             <div className="w-2 h-8 bg-brand-gradient rounded-full shadow-lg shadow-primary/30" />
-            <h2 className="text-3xl font-black font-headline uppercase tracking-tight">Conteúdo Exclusivo</h2>
+            <h2 className="text-3xl font-black font-headline uppercase tracking-tight">Trilha de Aprendizado</h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
@@ -143,14 +146,13 @@ export default function Dashboard() {
                 
               const isCompleted = index === 0;
               const isCurrent = index === 1;
-              const isLocked = index > 1;
 
               return (
                 <Card 
                   key={module.id} 
-                  className={`group border-white/5 glass-card overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-2xl animate-in fade-in slide-in-from-bottom-4 ${isLocked ? 'opacity-60 grayscale pointer-events-none' : 'hover:border-accent/40 hover:shadow-accent/10'}`}
+                  className="group border-white/5 glass-card overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-2xl animate-in fade-in slide-in-from-bottom-4 hover:border-accent/40 hover:shadow-accent/10"
                   style={{ animationDelay: `${index * 100}ms` }}
-                  onClick={() => !isLocked && router.push(`/module/${module.id}`)}
+                  onClick={() => router.push(`/module/${module.id}`)}
                 >
                   <div className="relative h-64 w-full overflow-hidden">
                     <Image 
@@ -170,27 +172,20 @@ export default function Dashboard() {
                           <CheckCircle className="w-3.5 h-3.5 mr-1" /> Concluído
                         </Badge>
                       )}
-                      {isCurrent && (
-                        <Badge className="bg-accent/90 text-accent-foreground border-none shadow-lg py-1 px-2.5">
-                          Assistindo
-                        </Badge>
-                      )}
                     </div>
                   </div>
                   <CardHeader className="relative -mt-12 bg-card/90 backdrop-blur-2xl mx-4 rounded-xl border border-white/10 mb-2 shadow-xl">
-                    <CardTitle className={`text-xl font-black font-headline transition-colors ${!isLocked && 'group-hover:text-accent'}`}>{module.name}</CardTitle>
+                    <CardTitle className="text-xl font-black font-headline transition-colors group-hover:text-accent">{module.name}</CardTitle>
                     <CardDescription className="line-clamp-1 text-sm text-muted-foreground/80">{module.description || "Inicie seus estudos neste módulo."}</CardDescription>
                   </CardHeader>
                   <CardContent className="px-6 pb-6 pt-2">
                     <div className="flex items-center justify-between">
                       <span className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em]">
-                        {isLocked ? "Complete o anterior" : "Explorar Módulo"}
+                        Explorar Módulo
                       </span>
-                      {!isLocked && (
-                        <div className="w-10 h-10 rounded-lg bg-brand-gradient flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shadow-lg shadow-primary/20">
-                          <ChevronRight className="w-5 h-5" />
-                        </div>
-                      )}
+                      <div className="w-10 h-10 rounded-lg bg-brand-gradient flex items-center justify-center group-hover:scale-105 transition-transform duration-300 shadow-lg shadow-primary/20">
+                        <ChevronRight className="w-5 h-5" />
+                      </div>
                     </div>
                   </CardContent>
                 </Card>

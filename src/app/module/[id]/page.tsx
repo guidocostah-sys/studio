@@ -57,39 +57,22 @@ export default function ModulePage() {
 
   if (!user) return null
 
-  const moduleName = moduleData?.name || (
-    id === "1" ? "Mentalidade Digital" : 
-    id === "2" ? "Vídeos Virais" : 
-    id === "3" ? "Como Ganhar Dinheiro" : 
-    id === "4" ? "Vendas no Direct" :
-    id === "5" ? "Execução" :
-    "Módulo Especial"
-  )
-  
-  const displayLessons = lessons && lessons.length > 0 ? lessons : (
-    id === "1" ? [
-      { id: "L1", title: "O começo de tudo", duration: "10 min", order: 1 },
-      { id: "L2", title: "O erro da maioria", duration: "12 min", order: 2 },
-      { id: "L3", title: "Disciplina vence motivação", duration: "15 min", order: 3 },
-    ] : id === "2" ? [
-      { id: "V1", title: "O segredo dos vídeos virais", duration: "12 min", order: 1 },
-      { id: "V2", title: "Estrutura do vídeo", duration: "15 min", order: 2 },
-      { id: "V3", title: "Frequência", duration: "10 min", order: 3 },
-    ] : id === "3" ? [
-      { id: "M1", title: "Como funciona", duration: "10 min", order: 1 },
-      { id: "M2", title: "Seu produto", duration: "15 min", order: 2 },
-      { id: "M3", title: "Primeira venda", duration: "12 min", order: 3 },
-    ] : id === "4" ? [
-      { id: "D1", title: "Como iniciar conversa", duration: "15 min", order: 1 },
-      { id: "D2", title: "Não venda direto", duration: "18 min", order: 2 },
-      { id: "D3", title: "Fechamento", duration: "20 min", order: 3 },
-    ] : [
-      { id: "E1", title: "Plano diário", duration: "15 min", order: 1 },
-      { id: "E2", title: "Consistência", duration: "20 min", order: 2 },
-      { id: "E3", title: "Resultado", duration: "12 min", order: 3 },
-      { id: "E4", title: "Suporte", duration: "5 min", order: 4 },
-    ]
-  )
+  const getModuleContent = (moduleId: string) => {
+    switch (moduleId) {
+      case "1": return { name: "📚 Fundamentos", lessons: [{ id: "m1", title: "Os Pilares do Sucesso", duration: "5 min", order: 1 }] };
+      case "2": return { name: "🚀 Estratégias Orgânicas", lessons: [{ id: "m2", title: "Vendendo sem Anúncios", duration: "8 min", order: 1 }] };
+      case "3": return { name: "📲 Criar Conta", lessons: [{ id: "m3", title: "Passo a Passo Kiwify/Cakto", duration: "10 min", order: 1 }] };
+      case "4": return { name: "💰 Criar Produto", lessons: [{ id: "m4", title: "Configuração Completa", duration: "7 min", order: 1 }] };
+      case "5": return { name: "📈 Como Escalar", lessons: [{ id: "m5", title: "O Próximo Nível", duration: "6 min", order: 1 }] };
+      case "6": return { name: "🎭 Perfis", lessons: [{ id: "m6", title: "Estratégia Dark vs Rosto", duration: "5 min", order: 1 }] };
+      case "7": return { name: "🧠 Produtos", lessons: [{ id: "m7", title: "20 Ideias Lucrativas", duration: "15 min", order: 1 }] };
+      default: return { name: "Módulo Especial", lessons: [] };
+    }
+  }
+
+  const defaultContent = getModuleContent(id as string);
+  const moduleName = moduleData?.name || defaultContent.name;
+  const displayLessons = lessons && lessons.length > 0 ? lessons : defaultContent.lessons;
 
   return (
     <div className="min-h-screen bg-background pb-12">
@@ -101,15 +84,12 @@ export default function ModulePage() {
             className="mb-6 -ml-3 text-muted-foreground hover:text-white"
           >
             <ChevronLeft className="w-4 h-4 mr-2" />
-            Voltar para Módulos
+            Voltar
           </Button>
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
-              <p className="text-accent text-sm font-bold uppercase tracking-widest mb-2">CURSO ATIVO</p>
+              <p className="text-accent text-sm font-bold uppercase tracking-widest mb-2">CURSO</p>
               <h1 className="text-4xl font-bold font-headline">{moduleName}</h1>
-            </div>
-            <div className="flex items-center gap-2 text-muted-foreground bg-secondary/30 px-4 py-2 rounded-full border border-white/5">
-              <span className="text-sm font-medium">{displayLessons.length} aulas disponíveis</span>
             </div>
           </div>
         </div>
@@ -119,7 +99,7 @@ export default function ModulePage() {
         <div className="max-w-4xl mx-auto space-y-4">
           <h2 className="text-xl font-semibold mb-6 flex items-center gap-2">
             <div className="w-1.5 h-6 bg-accent rounded-full" />
-            Conteúdo Programático
+            Aulas do Módulo
           </h2>
           
           {displayLessons.map((lesson, index) => (
@@ -139,7 +119,7 @@ export default function ModulePage() {
                     <div className="flex items-center gap-4 mt-1">
                       <div className="flex items-center text-xs text-muted-foreground">
                         <CirclePlay className="w-3 h-3 mr-1" />
-                        Vídeo Aula
+                        Texto e Guia
                       </div>
                       <div className="flex items-center text-xs text-muted-foreground">
                         <Clock className="w-3 h-3 mr-1" />
@@ -148,7 +128,7 @@ export default function ModulePage() {
                     </div>
                   </div>
                   <div className="hidden sm:flex items-center gap-2 text-accent opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="text-sm font-bold uppercase tracking-wider">Assistir</span>
+                    <span className="text-sm font-bold uppercase tracking-wider">Acessar</span>
                     <ArrowRight className="w-4 h-4" />
                   </div>
                 </div>
