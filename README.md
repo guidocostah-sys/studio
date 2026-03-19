@@ -4,7 +4,7 @@ Como você está usando o celular, você vai enviar as mudanças usando o **Term
 
 ## 📤 Como enviar as novas mudanças (Passo a Passo)
 
-Copie e cole estes comandos **um por um** no terminal aqui embaixo:
+Copie e cole estes comandos **um por um** no terminal aqui embaixo e aperte "Enter" no teclado do celular após cada um:
 
 1. **Preparar os arquivos:**
    `git add .`
@@ -12,7 +12,7 @@ Copie e cole estes comandos **um por um** no terminal aqui embaixo:
 2. **Criar o pacote de atualização:**
    `git commit -m "Melhorias no curso"`
 
-3. **Enviar para a internet:**
+3. **Enviar para a internet (GitHub):**
    `git push`
 
 ---
