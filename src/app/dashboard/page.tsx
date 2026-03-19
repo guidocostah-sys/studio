@@ -9,10 +9,11 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { Badge } from "@/components/ui/badge"
-import { LogOut, BookOpen, ChevronRight, User as UserIcon, Loader2, Sparkles, CheckCircle, Trophy } from "lucide-react"
+import { LogOut, BookOpen, ChevronRight, User as UserIcon, Loader2, Sparkles, CheckCircle, Trophy, Share2 } from "lucide-react"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { useEffect } from "react"
+import { useToast } from "@/hooks/use-toast"
 
 interface Module {
   id: string
@@ -26,6 +27,7 @@ export default function Dashboard() {
   const auth = useAuth()
   const { firestore } = useFirebase()
   const router = useRouter()
+  const { toast } = useToast()
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -43,6 +45,28 @@ export default function Dashboard() {
   const handleLogout = async () => {
     await signOut(auth)
     router.push("/login")
+  }
+
+  const handleShare = async () => {
+    const shareData = {
+      title: 'Mentalidade Digital',
+      text: 'Aprenda a fazer sua primeira venda no digital! Acesse meu treinamento:',
+      url: window.location.origin,
+    }
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData)
+      } else {
+        await navigator.clipboard.writeText(window.location.origin)
+        toast({
+          title: "Link copiado!",
+          description: "O link do app foi copiado para sua área de transferência.",
+        })
+      }
+    } catch (err) {
+      console.error('Erro ao compartilhar:', err)
+    }
   }
 
   if (isUserLoading || (user && isModulesLoading)) {
@@ -79,10 +103,13 @@ export default function Dashboard() {
             </div>
             <span className="font-bold text-lg font-headline hidden sm:block">Mentalidade Digital</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
+            <Button variant="ghost" size="icon" onClick={handleShare} className="text-accent hover:bg-accent/10">
+              <Share2 className="w-5 h-5" />
+            </Button>
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/50 border border-white/5">
               <UserIcon className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium capitalize truncate max-w-[100px]">{userName}</span>
+              <span className="text-sm font-medium capitalize truncate max-w-[80px] sm:max-w-[100px]">{userName}</span>
             </div>
             <Button variant="ghost" size="icon" onClick={handleLogout} className="text-muted-foreground hover:text-destructive">
               <LogOut className="w-5 h-5" />
@@ -103,14 +130,25 @@ export default function Dashboard() {
           <p className="text-xl md:text-2xl opacity-90 max-w-2xl mb-12 leading-relaxed font-medium relative z-10">
             Aprenda a criar seu império digital com as estratégias que realmente funcionam.
           </p>
-          <Button 
-            size="lg" 
-            className="bg-background text-primary hover:bg-background/90 text-xl font-bold px-16 py-8 rounded-xl shadow-2xl group transition-all hover:scale-105 active:scale-95 relative z-10"
-            onClick={() => document.getElementById('modules-section')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            Iniciar Treinamento
-            <ChevronRight className="w-6 h-6 ml-2 group-hover:translate-x-2 transition-transform" />
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 relative z-10">
+            <Button 
+              size="lg" 
+              className="bg-background text-primary hover:bg-background/90 text-xl font-bold px-16 py-8 rounded-xl shadow-2xl group transition-all hover:scale-105 active:scale-95"
+              onClick={() => document.getElementById('modules-section')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Iniciar Treinamento
+              <ChevronRight className="w-6 h-6 ml-2 group-hover:translate-x-2 transition-transform" />
+            </Button>
+            <Button 
+              variant="outline"
+              size="lg"
+              className="border-white/20 bg-white/5 backdrop-blur-md text-white hover:bg-white/10 text-xl font-bold px-8 py-8 rounded-xl"
+              onClick={handleShare}
+            >
+              <Share2 className="w-6 h-6 mr-2" />
+              Indicar App
+            </Button>
+          </div>
         </div>
 
         <Card className="mb-16 border-white/5 glass-card overflow-hidden shadow-xl shadow-black/20">
