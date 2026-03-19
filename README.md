@@ -1,10 +1,10 @@
 # 📱 Manual Rápido para Celular
 
-Como você está usando o celular, você vai enviar as mudanças usando o **Terminal** que está aberto aqui embaixo (procure a aba escrito "Terminal" ou o ícone `>_`).
+Como você está usando o celular, você vai enviar as mudanças usando o **Terminal** que você acabou de encontrar (clique em **"New Terminal"** no menu que você abriu na foto).
 
 ## 📤 Como enviar as novas mudanças (Passo a Passo)
 
-Copie e cole estes comandos **um por um** no terminal aqui embaixo e aperte "Enter" no teclado do celular após cada um:
+Copie e cole estes comandos **um por um** no terminal preto que abrir embaixo e aperte "Enter" no teclado do celular após cada um:
 
 1. **Preparar os arquivos:**
    `git add .`
@@ -24,5 +24,3 @@ Assim que você digitar o último comando (`git push`), o seu site no **Netlify*
 Abra o link do seu site no navegador do celular:
 - **Android:** Clique nos "3 pontinhos" e depois em **"Instalar aplicativo"**.
 - **iPhone:** Clique no ícone de **"Compartilhar"** (setinha para cima) e depois em **"Adicionar à Tela de Início"**.
-
-Isso fará com que o curso apareça com um ícone na tela do seu celular, como um app de verdade!
