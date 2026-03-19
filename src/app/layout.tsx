@@ -1,4 +1,3 @@
-
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
@@ -35,21 +34,6 @@ export default function RootLayout({
           <main>{children}</main>
           <Toaster />
         </FirebaseClientProvider>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              if ('serviceWorker' in navigator) {
-                window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js').then(function(reg) {
-                    console.log('PWA: ServiceWorker registrado com sucesso.');
-                  }).catch(function(err) {
-                    console.log('PWA: Falha no registro do ServiceWorker:', err);
-                  });
-                });
-              }
-            `,
-          }}
-        />
       </body>
     </html>
   );

@@ -1,49 +1,24 @@
-# 🚀 Manual de Publicação: Mentalidade Digital
+# 📱 Manual de Publicação (Versão Celular)
 
-Siga este guia passo a passo para colocar seu treinamento online de forma profissional e gratuita.
+Como você está usando o celular, não vamos usar o Terminal. Siga estes passos simples pelo seu navegador:
 
 ## 📦 Passo 1: Criar o Repositório no GitHub
-1. Acesse [github.com](https://github.com) e entre na sua conta.
-2. Clique no botão verde **"New"** (Novo) no canto superior esquerdo.
-3. Em **Repository name**, coloque um nome (ex: `meu-treinamento-digital`).
-4. Deixe como **Public** (Público).
-5. **MUITO IMPORTANTE:** Não marque nenhuma caixa (README, .gitignore ou Licença). O repositório deve ser criado **totalmente vazio**.
-6. Clique em **"Create repository"**.
+1. Acesse [github.com](https://github.com) no seu navegador.
+2. Se não tiver conta, crie uma rápida.
+3. Clique no ícone de **"+"** no topo e escolha **"New repository"**.
+4. Nomeie como `meu-curso-digital`.
+5. Marque como **Public**.
+6. **IMPORTANTE:** Não marque nenhuma caixa de README ou .gitignore. Clique em **"Create repository"**.
 
-## 💻 Passo 2: Enviar o Código (Terminal)
-Abra o **Terminal** aqui embaixo no editor e cole estes comandos, um por um, apertando Enter após cada um:
+## 📤 Passo 2: Enviar os Arquivos (Sem Terminal)
+1. Na tela que aparecer, procure por um link pequeno que diz: **"uploading an existing file"**.
+2. Agora, você precisaria subir os arquivos. Como no celular é difícil subir pastas inteiras, a forma mais fácil é conectar o seu **GitHub** diretamente no **Netlify**.
 
-1. Inicializar o sistema de arquivos:
-   ```bash
-   git init
-   ```
-2. Preparar todos os arquivos:
-   ```bash
-   git add .
-   ```
-3. Salvar a versão atual:
-   ```bash
-   git commit -m "Primeira versão profissional"
-   ```
-4. Definir o canal principal:
-   ```bash
-   git branch -M main
-   ```
-5. Conectar ao seu GitHub (**ATENÇÃO: Troque o link abaixo pelo link que aparece na página do seu repositório no GitHub**):
-   ```bash
-   git remote add origin https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
-   ```
-6. Enviar para o mundo:
-   ```bash
-   git push -u origin main
-   ```
-
-## 🌐 Passo 3: Conectar ao Netlify
-1. Vá para [netlify.com](https://app.netlify.com) e crie uma conta usando seu **GitHub**.
+## 🌐 Passo 3: Publicar no Netlify (O Jeito Fácil)
+1. Acesse [netlify.com](https://www.netlify.com) e entre com sua conta do GitHub.
 2. Clique em **"Add new site"** -> **"Import an existing project"**.
-3. Selecione **GitHub** e autorize.
-4. Escolha o repositório que você acabou de criar.
-5. O Netlify vai identificar que seu app é **Next.js** automaticamente.
-6. Clique em **"Deploy"**.
+3. Selecione **GitHub**.
+4. Escolha o repositório que você criou.
+5. O Netlify vai ler o seu projeto e publicar sozinho.
 
-Em cerca de 2 minutos, o Netlify vai te dar um link (ex: `meu-app.netlify.app`) e seu treinamento estará funcionando para todos os seus alunos!
+**Dica:** Seu app já é um PWA. Quando o site estiver no ar, abra o link no celular, clique em "Compartilhar" (iPhone) ou nos "3 pontinhos" (Android) e escolha **"Adicionar à Tela de Início"**. Ele vai virar um aplicativo de verdade no seu celular!
