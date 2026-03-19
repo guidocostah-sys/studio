@@ -6,8 +6,7 @@ import { useRouter, useParams } from "next/navigation"
 import { useUser, useDoc, useMemoFirebase, useFirestore } from "@/firebase"
 import { doc } from "firebase/firestore"
 import { Button } from "@/components/ui/button"
-import { ChevronLeft, Sparkles, BookOpen, Loader2, Target, Zap, Lightbulb, CheckCircle2, Layout, CreditCard, Rocket, Users, ShieldCheck } from "lucide-react"
-import { AIChatDrawer } from "@/components/ai-assistant"
+import { ChevronLeft, BookOpen, Loader2, Target, Zap, Lightbulb, CheckCircle2, Layout, CreditCard, Rocket, Users, ShieldCheck } from "lucide-react"
 import { WhatsappButton } from "@/components/whatsapp-button"
 
 interface LessonData {
@@ -55,7 +54,7 @@ export default function LessonPage() {
 
   let displayLesson: LessonData;
 
-  // Manual mapping of module content with structured HTML
+  // Manual mapping of module content with structured HTML (Fallback)
   if (lesson) {
     displayLesson = lesson;
   } else if (id === "m1" || id === "1") {
@@ -75,13 +74,9 @@ export default function LessonPage() {
               <p class="text-muted-foreground text-sm mb-0">O segredo está no valor que você entrega.</p>
             </div>
           </div>
-
-          <div class="grid grid-cols-1 gap-4">
-            <div class="p-6 bg-white/5 border border-white/10 rounded-2xl">
-              <p class="mb-4">Sem conteúdo = sem vendas. Consistência vence talento.</p>
-            </div>
+          <div class="p-6 bg-white/5 border border-white/10 rounded-2xl">
+            <p class="mb-4">Sem conteúdo = sem vendas. Consistência vence talento.</p>
           </div>
-
           <h3 class="text-white font-black text-2xl mb-4 flex items-center gap-2">Base para o Sucesso:</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             ${pillars.map((item, idx) => `
@@ -290,9 +285,7 @@ export default function LessonPage() {
               {displayLesson.title}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-             <AIChatDrawer lessonContent={displayLesson.content} />
-          </div>
+          <div className="w-8" /> {/* Spacer instead of AI */}
         </div>
       </header>
 
@@ -316,10 +309,6 @@ export default function LessonPage() {
           </div>
         </div>
       </main>
-
-      <div className="fixed bottom-6 right-6 sm:hidden z-30">
-        <AIChatDrawer lessonContent={displayLesson.content} trigger={<Button size="lg" className="rounded-full shadow-2xl h-16 w-16 bg-brand-gradient border-none"><Sparkles className="w-8 h-8" /></Button>} />
-      </div>
     </div>
   )
 }

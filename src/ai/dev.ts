@@ -1,4 +1,6 @@
+
 import { config } from 'dotenv';
 config();
 
-import '@/ai/flows/ai-lesson-assistant-flow.ts';
+// Flows disabled to simplify app for deployment
+// import '@/ai/flows/ai-lesson-assistant-flow.ts';
