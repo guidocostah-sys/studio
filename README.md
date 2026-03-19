@@ -1,5 +1,23 @@
-# Firebase Studio
+# Mentalidade Digital: Do Zero à Primeira Venda
 
-This is a NextJS starter in Firebase Studio.
+Este é um treinamento profissional focado em marketing digital e vendas orgânicas.
 
-To get started, take a look at src/app/page.tsx.
+## Como publicar este app no Netlify / GitHub
+
+1. **Crie um repositório no GitHub**: Vá em github.com e crie um novo repositório vazio.
+2. **Conecte via Terminal**: No terminal do seu editor, execute:
+   ```bash
+   git init
+   git add .
+   git commit -m "Projeto pronto para publicação"
+   git branch -M main
+   git remote add origin https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+   git push -u origin main
+   ```
+3. **No Netlify**:
+   - Conecte sua conta do GitHub.
+   - Selecione este repositório.
+   - O Netlify detectará automaticamente que é um projeto **Next.js**.
+   - Clique em **Deploy**.
+
+O sistema de login e as aulas funcionarão perfeitamente após a publicação.
