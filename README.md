@@ -1,34 +1,28 @@
-# 📱 Manual de Publicação (Versão Celular)
+# 📱 Manual Rápido para Celular
 
-Como você está usando o celular, vamos usar o **Terminal** que já está aberto aqui embaixo no seu editor. É a forma mais rápida de enviar as novas mudanças.
+Como você está usando o celular, você vai enviar as mudanças usando o **Terminal** que está aberto aqui embaixo (procure a aba escrito "Terminal" ou o ícone `>_`).
 
-## 📤 Passo 1: Enviar Novas Atualizações (Sincronizar)
-Sempre que você fizer uma mudança e quiser que ela apareça no seu site, abra o **Terminal** aqui embaixo e digite (ou cole) estes 3 comandos, um por um:
+## 📤 Como enviar as novas mudanças (Passo a Passo)
 
-1. `git add .`
-   *(Isso prepara todos os arquivos que você mudou)*
+Copie e cole estes comandos **um por um** no terminal aqui embaixo:
 
-2. `git commit -m "Novas melhorias no curso"`
-   *(Isso cria um "pacote" com as suas mudanças)*
+1. **Preparar os arquivos:**
+   `git add .`
 
-3. `git push`
-   *(Isso envia o pacote direto para o seu GitHub)*
+2. **Criar o pacote de atualização:**
+   `git commit -m "Melhorias no curso"`
+
+3. **Enviar para a internet:**
+   `git push`
 
 ---
 
-## 🌐 Passo 2: Publicar no Netlify (Apenas na primeira vez)
-Se você ainda não conectou o Netlify:
-1. Acesse [netlify.com](https://www.netlify.com) e entre com sua conta do GitHub.
-2. Clique em **"Add new site"** -> **"Import an existing project"**.
-3. Selecione **GitHub**.
-4. Escolha o seu repositório (ex: `meu-curso-digital`).
-5. O Netlify vai ler o seu projeto e publicar sozinho.
+## 🌐 O que acontece depois?
+Assim que você digitar o último comando (`git push`), o seu site no **Netlify** vai perceber que o "pacote" chegou no GitHub e vai atualizar o seu link sozinho em alguns segundos!
 
-**Dica Extra:** Depois que o Netlify estiver conectado, toda vez que você fizer o **Passo 1** (git push), o seu site na internet vai se atualizar sozinho em alguns segundos!
+## 🚀 Como instalar como Aplicativo
+Abra o link do seu site no navegador do celular:
+- **Android:** Clique nos "3 pontinhos" e depois em **"Instalar aplicativo"**.
+- **iPhone:** Clique no ícone de **"Compartilhar"** (setinha para cima) e depois em **"Adicionar à Tela de Início"**.
 
-## 🚀 Como instalar no Celular (PWA)
-Quando o site estiver no ar pelo link do Netlify:
-- **No Android:** Clique nos "3 pontinhos" do Chrome e escolha **"Instalar aplicativo"**.
-- **No iPhone:** Clique no ícone de "Compartilhar" e escolha **"Adicionar à Tela de Início"**.
-
-O seu curso vai virar um aplicativo com ícone na tela do seu celular!
+Isso fará com que o curso apareça com um ícone na tela do seu celular, como um app de verdade!
